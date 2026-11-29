@@ -57,6 +57,7 @@ V1 validates schema/canonical form; V2 validates resolved SIR invariants. V3 is 
 
 - Stable IDs, rename identity and provenance separation require human approval.
 - Premature public guarantees could preserve a lossy or unusable model.
+- The public object set must not expand beyond demonstrated kernel or explicitly justified foundational requirements.
 
 ## Delivery evidence
 

@@ -44,10 +44,12 @@ Every increment contains:
 
 1. Start with tests and compatibility fixtures.
 2. Deliver the smallest executable vertical slice.
-3. Preserve current CLI, grammar and OpenAPI behavior unless a spec has explicit approval for a break.
-4. Separate V1 structural, V2 semantic, V3 reference-evaluation, V4 implementation-conformance and V5 legacy-parity results.
-5. Stop at documented approval gates.
-6. Mark planned capabilities as planned; do not infer completion from implementation activity.
+3. Apply the value-gated semantic admission policy; do not promote a capability because a spec can implement it.
+4. Record demonstrated use case, minimum representation, alternatives, deterministic contract, measured benefit and lifecycle cost before adding public semantics.
+5. Preserve current CLI, grammar and OpenAPI behavior unless a spec has explicit approval for a break.
+6. Separate V1 structural, V2 semantic, V3 reference-evaluation, V4 implementation-conformance and V5 legacy-parity results.
+7. Stop at documented approval gates.
+8. Mark planned capabilities as planned; do not infer completion from implementation activity.
 
 ## Index
 

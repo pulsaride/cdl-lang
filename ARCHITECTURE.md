@@ -6,6 +6,26 @@ CDL is a **Semantic Specification Compiler** for AI-driven software engineering.
 
 > From business intent to verifiable software.
 
+## Semantic admission boundaries
+
+The semantic core is expanded through **value-gated admissions**, not by speculative coverage. The minimum core must support the demonstrated product loop: stable identity, basic declarations and references, deterministic diagnostics, dependency traversal, semantic diff/impact and verification linkage.
+
+The following boundaries apply:
+
+- **Zone 1 — demonstrated kernel:** implement only semantics required to execute and measure a concrete supported capability.
+- **Zone 2 — evaluation:** prototypes and spikes may exist, but do not create public compatibility commitments. The bounded evaluator and typed-expression profile start in this zone.
+- **Zone 3 — deferred:** universal expression engines, runtime platforms, registry systems, visual modeling, AI discovery and complete domain engines remain outside the semantic core until an approved use case exists.
+
+A new semantic capability requires a governance admission record covering:
+
+1. Demonstrated use case.
+2. Minimum semantic representation.
+3. Deterministic contract and unsupported cases.
+4. Measured benefit versus existing alternatives.
+5. Implementation, compatibility and maintenance cost.
+
+The A/B/C benchmark is the evidence mechanism for product value. Compilation success or fixture coverage alone does not prove semantic correctness or justify expansion. The resulting ADR is recorded beside the compiler governance, while capability-specific tests and schemas remain in the implementation and SDD increments.
+
 AI systems may discover or interpret candidate knowledge. Humans approve business meaning. CDL formalizes approved semantics and validates deterministic relationships. AI coding agents implement approved contracts, and executable tests independently verify behavior.
 
 ## Non-goals

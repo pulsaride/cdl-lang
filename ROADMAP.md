@@ -23,6 +23,16 @@ Implementation work is decomposed into incremental, testable SDD specifications 
 
 ## Priority model
 
+CDL uses a **value-gated semantic core**. A semantic capability is promoted to the core only when a demonstrated use case requires it, the minimum deterministic representation is understood, measured benefit is sufficient, and the compatibility and maintenance cost is acceptable.
+
+Semantic work is divided into three zones:
+
+1. **Required for demonstrated value:** stable identities, basic declarations and references, deterministic diagnostics, dependency and impact analysis, semantic change detection, and verification linkage.
+2. **Under evaluation:** typed expressions, bounded evaluation, units/currencies, artifact drift and verification reporting. These remain spikes or experimental profiles until evidence qualifies them.
+3. **Deferred commitments:** generic extension engines, universal expression/runtime systems, discovery platforms, visual modeling, registries, dashboards and complete TM1 or application engines.
+
+The A/B/C benchmark is a decision gate for incremental semantic investment, not a separate late-phase validation exercise.
+
 ### P0 — Semantic foundation
 
 1. Baseline audit and backward-compatibility fixtures.
@@ -33,6 +43,8 @@ Implementation work is decomposed into incremental, testable SDD specifications 
 6. Dependency graph and prohibited-cycle detection.
 7. Semantic diff and transitive impact analysis.
 8. Verification taxonomy (V1-V5), obligations, evidence traceability and artifact drift.
+
+P0 scope is bounded by the demonstrated vertical slice. V1-V5 remain the verification target, but reporting breadth and expression semantics must be added only when the corresponding use case passes the semantic admission policy.
 
 ### P1 — Interoperability
 
@@ -77,22 +89,23 @@ These P3 capabilities are deferred until measurable need exists. Runtime interpr
 - Define deterministic diagnostic schema and preserve E001-E007 where possible.
 - Obtain human approval for the public SIR and compatibility contract.
 
-**Exit criteria:** all current CTK cases remain valid; one synthetic domain demonstrates author → compile → diagnostics → dependencies → optional V3 evaluation → semantic diff; V1-V5 outputs remain separate; SIR examples round-trip canonically; no grammar break or new dependency is introduced without approval.
+**Exit criteria:** all current CTK cases remain valid; one synthetic domain demonstrates author → compile → diagnostics → dependencies → semantic diff; V1 and V2 outputs are separate; SIR examples round-trip canonically; no grammar break or new dependency is introduced without approval. Any evaluator work remains an independently gated spike.
 
 ### Days 31-60 — Deterministic semantic core
 
 - Normalize existing CDL AST data into SIR while retaining current facade APIs.
 - Implement structured expression typing and scope/reference validation.
 - Derive dependency edges from semantic references in structured expressions.
-- Implement the approved bounded evaluator subset—arithmetic, boolean, comparison, conditional and typed values with explicit errors—behind `evaluate`; do not build a general runtime.
-- Generate implementation conformance vectors for supported V3 cases.
-- Add domain consistency checks, including bounded currency and unit compatibility.
+- Implement only expression constructs needed by the demonstrated financial scenario; broader operators, built-ins, currency and unit semantics remain gated.
+- If and only if the P0 evaluator spike passes its acceptance decision, implement the approved bounded subset behind `evaluate`; generate implementation conformance vectors for supported V3 cases. Do not build a general runtime.
+- Add domain consistency checks only when a demonstrated case requires them.
 - Implement semantic dependency graph and prohibited-cycle checks.
 - Implement semantic diff and direct/transitive impact analysis.
 - Emit machine-readable diagnostics with stable ordering and source locations.
 - Add `validate`, `diff`, `impact` and `dependencies` without removing existing commands.
+- Run the initial A/B/C benchmark and record missed impact, regressions, human intervention, context use and time to verified change.
 
-**Exit criteria:** the synthetic financial fixture detects supported defects deterministically with no LLM call, and the accepted V3 subset has reproducible reference evaluation without host-language arithmetic ambiguity.
+**Exit criteria:** the synthetic financial fixture detects supported defects deterministically with no LLM call, and any accepted V3 subset has reproducible reference evaluation without host-language arithmetic ambiguity. An unfavorable A/B/C result blocks expansion until the use case and cost are reconsidered.
 
 ### Days 61-90 — Traceability and verification MVP
 
@@ -105,9 +118,22 @@ These P3 capabilities are deferred until measurable need exists. Runtime interpr
 - Add V4 implementation conformance reports and bounded V5 legacy comparison fixtures where independently captured evidence exists.
 - Evaluate Markdown block locations, cross-document references and ownership diagnostics.
 - Publish the experimental CDL authoring skill with Java and synthetic TM1 extraction examples; keep it outside the compiler runtime.
-- Integrate A/B/C benchmark definitions; publish no claims until independently reviewed.
+- Complete the A/B/C benchmark definition and independently reviewed comparison; publish no claims or expansion decisions until evidence is reproducible.
+- Apply the semantic admission policy before accepting additional core capabilities or verification breadth.
 
-**Exit criteria:** one synthetic financial model demonstrates deterministic validation, change impact, traceability and failed behavioral scenarios; independent review approves measured results.
+**Exit criteria:** one synthetic financial model demonstrates deterministic validation, change impact, traceability and failed behavioral scenarios; independent review approves measured results. Additional capabilities enter the next phase only with an admission record.
+
+## Semantic Admission Policy
+
+No public SIR object, expression semantic, evaluator feature or verification taxonomy is promoted to the core solely because it is technically possible or theoretically useful. Each admission record must answer:
+
+1. **Demonstrated use case:** What observable problem does this capability solve?
+2. **Required information:** What is the minimum semantic information needed to solve it?
+3. **Deterministic contract:** What are the exact behavior, limits and unsupported cases?
+4. **Measured benefit:** What evidence was observed against the simpler alternatives?
+5. **Lifecycle cost:** What implementation, compatibility, versioning and migration cost does it add?
+
+Experimental semantics remain outside public compatibility commitments. Unsupported semantics must be preserved explicitly rather than approximated or silently interpreted.
 
 ## First 10-day sprint
 

@@ -13,6 +13,10 @@ The detailed 90-day plan, first 10-day sprint, approval gates and demonstrator c
 
 ## Roadmap governance
 
+- Expand the semantic core only through the value-gated admission policy in [`../ROADMAP.md`](../ROADMAP.md).
+- Keep demonstrated kernel capabilities, evaluation spikes and deferred commitments in distinct governance zones.
+- Use the A/B/C benchmark as a decision gate; publish no benefit claim without reproducible, independently reviewed evidence.
+- Require an admission record covering use case, minimum representation, deterministic contract, measured benefit and lifecycle cost before promoting experimental semantics.
 - Preserve backward compatibility unless an explicit CEP and human approval authorize a break.
 - Track syntax, SIR schema and generated-artifact compatibility independently.
 - Require reproducible evidence before publishing benchmark or capability claims.
