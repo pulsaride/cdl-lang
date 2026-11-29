@@ -79,6 +79,7 @@ Save it as `my-payment.cdl`, then run:
 | Build/parse facade | `cdl-lang build FILE.cdl` |
 | Generate OpenAPI | `cdl-lang gen openapi INPUT.cdl OUTPUT.yaml` |
 | Lint | `cdl-lang lint FILE.cdl` |
+| Experimental SIR analysis | `cdl-lang analyze FILE.cdl [--against BASELINE.cdl]` |
 | Format | `cdl-lang fmt FILE.cdl` prints a success message; formatting is not implemented |
 
 The README-style `-i/-o` flags are fully supported for `gen openapi`; they are not consistently implemented for `build`, `lint`, or `fmt`.

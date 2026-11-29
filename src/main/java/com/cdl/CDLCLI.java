@@ -2,14 +2,17 @@ package com.cdl;
 
 import java.io.FileWriter;
 import java.io.IOException;
+import java.io.PrintStream;
+import com.cdl.sir.SirEvolution;
 
 public class CDLCLI {
     private static final String VERSION = "0.7.0";
 
     public static void main(String[] args) {
-        System.out.println("CDL - Cognitive Domain Language Compiler v" + VERSION);
-        System.out.println("Type System with 8 built-in types ready!");
-        System.out.println("");
+        PrintStream banner = args.length > 0 && "analyze".equals(args[0]) ? System.err : System.out;
+        banner.println("CDL - Cognitive Domain Language Compiler v" + VERSION);
+        banner.println("Type System with 8 built-in types ready!");
+        banner.println("");
 
         if (args.length == 0) {
             printUsage();
@@ -76,6 +79,32 @@ public class CDLCLI {
                     System.out.println("CDL v" + VERSION + " - Linting successful!");
                     break;
 
+                case "analyze":
+                    if (args.length != 2 && args.length != 4) {
+                        System.err.println("Error: analyze requires an input file and optional --against baseline file");
+                        System.err.println("Usage: analyze <input.cdl> [--against <baseline.cdl>]");
+                        System.exit(1);
+                    }
+                    if (args.length == 4 && !"--against".equals(args[2])) {
+                        System.err.println("Error: expected --against before the baseline file");
+                        System.exit(1);
+                    }
+
+                    Compiler.Result analyzed = Compiler.compile(args[1]);
+                    String report = analyzed.sirAnalysis.toCanonicalJson();
+                    boolean analysisHasErrors = analyzed.sirAnalysis.hasErrors();
+                    if (args.length == 4) {
+                        Compiler.Result baseline = Compiler.compile(args[3]);
+                        report = new SirEvolution().compare(baseline.sirAnalysis, analyzed.sirAnalysis)
+                            .toCanonicalJson();
+                        analysisHasErrors = analysisHasErrors || baseline.sirAnalysis.hasErrors();
+                    }
+                    System.out.println(report);
+                    if (analysisHasErrors) {
+                        System.exit(2);
+                    }
+                    break;
+
                 case "fmt":
                     if (args.length < 2) {
                         System.err.println("Error: fmt command requires input file");
@@ -110,6 +139,7 @@ public class CDLCLI {
         System.out.println("  cdl gen openapi <input.cdl> <output.yaml> - Generate OpenAPI");
         System.out.println("  cdl fmt <input.cdl> [output.cdl] - Format CDL code");
         System.out.println("  cdl lint <input.cdl>      - Lint for type errors");
+        System.out.println("  cdl analyze <input.cdl> [--against <baseline.cdl>] - Experimental SIR analysis");
         System.out.println("");
         System.out.println("CDL supports: string, int, decimal, bool, date, datetime, Email, Money");
         System.out.println("Type definitions: type Name { field: Type where condition }");

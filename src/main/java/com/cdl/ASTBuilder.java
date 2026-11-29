@@ -3,6 +3,8 @@ package com.cdl;
 import com.cdl.ast.*;
 import org.antlr.v4.runtime.tree.ParseTree;
 import org.antlr.v4.runtime.tree.ParseTreeWalker;
+import org.antlr.v4.runtime.ParserRuleContext;
+import org.antlr.v4.runtime.misc.Interval;
 import java.util.*;
 
 public class ASTBuilder extends CDLBaseListener {
@@ -26,7 +28,7 @@ public class ASTBuilder extends CDLBaseListener {
         // For phase 1, parse inputs/outputs from meta if they exist
         List<TypedParameter> inputs = parseTypedParameters((String) currentMeta.get("inputs"));
         List<TypedParameter> outputs = parseTypedParameters((String) currentMeta.get("outputs"));
-        statements.add(new Intent(id, new HashMap<>(currentMeta), inputs, outputs));
+        statements.add(withSource(new Intent(id, new HashMap<>(currentMeta), inputs, outputs), ctx));
     }
 
     @Override
@@ -37,7 +39,7 @@ public class ASTBuilder extends CDLBaseListener {
     @Override
     public void exitRule(CDLParser.RuleContext ctx) {
         String id = ctx.ID().getText();
-        statements.add(new Rule(id, new HashMap<>(currentMeta)));
+        statements.add(withSource(new Rule(id, new HashMap<>(currentMeta)), ctx));
     }
 
     @Override
@@ -48,7 +50,7 @@ public class ASTBuilder extends CDLBaseListener {
     @Override
     public void exitPolicy(CDLParser.PolicyContext ctx) {
         String id = ctx.ID().getText();
-        statements.add(new Policy(id, new HashMap<>(currentMeta)));
+        statements.add(withSource(new Policy(id, new HashMap<>(currentMeta)), ctx));
     }
 
     @Override
@@ -60,7 +62,7 @@ public class ASTBuilder extends CDLBaseListener {
     @Override
     public void exitFlow(CDLParser.FlowContext ctx) {
         String id = ctx.ID().getText();
-        statements.add(new Flow(id, new HashMap<>(currentMeta), new ArrayList<>(currentSteps)));
+        statements.add(withSource(new Flow(id, new HashMap<>(currentMeta), new ArrayList<>(currentSteps)), ctx));
     }
 
     @Override
@@ -72,7 +74,7 @@ public class ASTBuilder extends CDLBaseListener {
     @Override
     public void exitMapping(CDLParser.MappingContext ctx) {
         String id = ctx.ID().getText();
-        statements.add(new Mapping(id, currentTarget, new HashMap<>(currentMeta)));
+        statements.add(withSource(new Mapping(id, currentTarget, new HashMap<>(currentMeta)), ctx));
     }
 
     @Override
@@ -83,20 +85,20 @@ public class ASTBuilder extends CDLBaseListener {
     @Override
     public void exitTypeDef(CDLParser.TypeDefContext ctx) {
         String id = ctx.ID().getText();
-        statements.add(new TypeDefinition(id, new ArrayList<>(currentFields)));
+        statements.add(withSource(new TypeDefinition(id, new ArrayList<>(currentFields)), ctx));
     }
 
     @Override
     public void exitField(CDLParser.FieldContext ctx) {
         String name = ctx.LOWER_ID().getText();
-        // For now, create a simple type reference from the first ID
-        String typeName = ctx.typeRef().ID().getText();
-        TypeReference typeRef = new TypeReference(typeName);
+        TypeReference typeRef = buildTypeReference(ctx.typeRef());
         Expression constraint = null;
         if (ctx.expression() != null) {
             constraint = new Expression(ctx.expression().getText());
         }
-        currentFields.add(new Field(name, typeRef, constraint));
+        Field field = new Field(name, typeRef, constraint);
+        field.setSourceInfo(ctx.getStart().getLine(), ctx.getStart().getCharPositionInLine());
+        currentFields.add(field);
     }
 
     @Override
@@ -176,5 +178,30 @@ public class ASTBuilder extends CDLBaseListener {
 
     public Program build() {
         return program;
+    }
+
+    private <T extends Statement> T withSource(T statement, ParserRuleContext ctx) {
+        statement.setSourceInfo(ctx.getStart().getLine(), ctx.getStart().getCharPositionInLine(), rawSource(ctx));
+        return statement;
+    }
+
+    private String rawSource(ParserRuleContext ctx) {
+        return ctx.getStart().getInputStream().getText(
+            Interval.of(ctx.getStart().getStartIndex(), ctx.getStop().getStopIndex()));
+    }
+
+    private TypeReference buildTypeReference(CDLParser.TypeRefContext ctx) {
+        CDLParser.ParameterizedTypeContext parameterized = ctx.parameterizedType();
+        if (parameterized == null) {
+            return new TypeReference(ctx.ID().getText());
+        }
+
+        List<Parameter> parameters = new ArrayList<>();
+        for (CDLParser.ParameterContext parameter : parameterized.parameters().parameter()) {
+            parameters.add(new Parameter(
+                parameter.LOWER_ID().getText(),
+                buildTypeReference(parameter.typeRef())));
+        }
+        return new TypeReference(parameterized.ID().getText(), parameters);
     }
 }

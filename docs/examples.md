@@ -57,6 +57,16 @@ end
 
 OpenAPI generation requires a mapping and request/response types. The current compiler only applies limited string-based constraint checks, so this demonstrates accepted syntax rather than complete semantic verification.
 
+## Financial dependency and impact demonstrator — experimental SIR
+
+The paired [baseline](https://github.com/pulsaride/cdl-lang/blob/master/examples/finance/transfer-baseline.cdl) and [current model](https://github.com/pulsaride/cdl-lang/blob/master/examples/finance/transfer-current.cdl) fixtures contain a transfer-limit dependency change, an impact chain, an unresolved rule reference and an unknown field type. Constraints are retained as unsupported source semantics.
+
+```bash
+./gradlew run --args="analyze examples/finance/transfer-current.cdl --against examples/finance/transfer-baseline.cdl"
+```
+
+The report includes the changed rule, its direct approver dependency and transitive execution/recording dependents. The intentionally unresolved reference and unknown type are reported as errors (exit status 2); this fixture demonstrates graph analysis, not universal semantic correctness.
+
 ## Business rule metadata — limited v0.6
 
 ```cdl

@@ -11,7 +11,7 @@ CDL is evolving from its v0.6 compiler baseline into a Semantic Specification Co
 
 v0.7.0 is the strategic foundation release. It preserves the existing ANTLR parser, AST, limited symbol/type checks, internal IR and OpenAPI golden-output behavior while documenting the SIR-first architecture and CDL 2.0 roadmap.
 
-It does not claim that structured semantic expressions, semantic diff, reference evaluation, impact analysis or behavioral verification are implemented.
+An experimental, non-contractual SIR 0.1 prototype now normalizes declared types and rule dependencies and demonstrates graph-based semantic diff/impact analysis. It does not claim structured expression semantics, reference evaluation or behavioral verification.
 
 ## Verified capabilities
 
@@ -19,6 +19,7 @@ It does not claim that structured semantic expressions, semantic diff, reference
 - Limited duplicate/type-name, type-cycle and string-based constraint checks.
 - Internal types/intents/mappings IR.
 - OpenAPI text generation covered by 10 CTK cases.
+- Experimental SIR normalization and `analyze` command for supported type/rule references.
 - Experimental method/path Rego placeholder.
 - CLI, Gradle distribution and VS Code syntax-highlighting extension.
 
@@ -46,6 +47,7 @@ See [repository migration](governance/REPOSITORY-MIGRATION.md).
 - `cdl-lang gen openapi <input.cdl> <output.yaml>`
 - `cdl-lang gen openapi -i <input.cdl> -o <output.yaml>`
 - `cdl-lang lint <input.cdl>`
+- `cdl-lang analyze <input.cdl> [--against <baseline.cdl>]` — experimental SIR JSON report; unsupported constructs remain explicit.
 - `cdl-lang fmt <input.cdl>` — placeholder/no-op
 
 `build` does not write an IR file. `lint` and `fmt` do not support `-i/-o` forms.

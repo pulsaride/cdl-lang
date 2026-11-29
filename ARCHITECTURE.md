@@ -241,6 +241,12 @@ Preserve these public surfaces during migration:
 
 The migration sequence is frontend/AST → SIR → legacy `IR` compatibility projection. Generators move from current lossy IR to verified SIR only after byte-level compatibility is established for existing CTK cases.
 
+### Experimental SIR increment
+
+The initial implementation is deliberately non-contractual (`0.1-experimental`) and runs beside the legacy IR. Its source adapter normalizes declared types and rules, typed fields, field-type references and explicit rule `depends_on` lists. It derives a dependency graph, reports unresolved references and prohibited cycles, and compares supported semantic content for direct/transitive impact.
+
+Constraints, parameterized types, other rule metadata and other statement kinds are preserved as unsupported constructs; they are not interpreted as semantics. This increment does not define the public SIR v1 schema, a general expression model, or a reference evaluator. `cdl analyze` is an experimental inspection command; the legacy compile, lint and generator paths remain authoritative for existing behavior.
+
 ## Verification model
 
 ```mermaid

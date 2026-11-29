@@ -16,10 +16,10 @@ This matrix describes the verified repository state, not future intent. It is th
 | Rego generation | Experimental | Generates placeholder method/path allow rules, not policy semantics |
 | Formatter | Experimental | Public formatter class is incomplete and the CLI formatter is a no-op |
 | IR generation | Limited | Internal IR contains types, intents and mappings; it is not public versioned SIR and drops rules/policies/flows/evidence |
-| Machine-readable diagnostics | Planned | Current errors are primarily console text with zero source locations |
-| SIR v1 | Planned | Architecture target; no released implementation yet |
-| Semantic dependency graph | Planned | Type-cycle logic exists, but no general graph or impact analysis |
-| Semantic diff | Planned | Roadmap target |
+| Machine-readable SIR diagnostics | Experimental | `cdl analyze` emits deterministic JSON diagnostics with source provenance for the supported subset; legacy diagnostic aggregation is unchanged |
+| SIR | Experimental | Non-contractual 0.1 prototype for type/rule declarations, field types, explicit references and provenance; public SIR v1 remains unapproved |
+| Semantic dependency graph | Experimental | Type-field and explicit rule dependency edges; unresolved references and cycles are diagnosed |
+| Semantic diff and impact | Experimental | Supported type/rule changes produce direct and transitive impact; unsupported expressions are not semantically compared |
 | JSON/YAML input normalization | Planned | CDL syntax is currently the only compiler input |
 | Markdown-embedded CDL | Planned | Interoperability profile is under design |
 | Reference evaluation | Planned | Bounded evaluator feasibility is a P0 evaluation item, not current behavior |

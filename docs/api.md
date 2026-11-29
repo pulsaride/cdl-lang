@@ -34,6 +34,16 @@ Lint for errors.
 cdl lint <input.cdl>
 ```
 
+### cdl analyze (experimental)
+
+Emit deterministic JSON for the supported SIR 0.1 prototype. With `--against`, compare the input model to a baseline and include direct and transitive impact.
+
+```bash
+cdl analyze <input.cdl> [--against <baseline.cdl>]
+```
+
+The command exits with status 2 when the supported semantic subset has errors. The model is not a public SIR v1 contract; unsupported constructs are retained and reported rather than interpreted.
+
 ## Java API
 
 ### Compiler
@@ -45,7 +55,7 @@ Compiler.Result result = Compiler.compile("file.cdl");
 String openapi = result.openapi;
 ```
 
-`Compiler.Result` exposes `program`, `symbolTable`, `typeChecker`, `ir`, `openapi` and `rego`. This is a Java compatibility facade, not a published stable semantic API.
+`Compiler.Result` exposes `program`, `symbolTable`, `typeChecker`, `ir`, `openapi`, `rego` and the experimental `sirAnalysis`. This remains a Java compatibility facade, not a published stable semantic API.
 
 ### Backends
 
@@ -72,6 +82,6 @@ The CLI uses process exit codes for explicit argument, I/O and selected lint fai
 
 ## Planned CLI
 
-`validate`, `diff`, `impact`, `dependencies`, `context`, `trace`, `verify`, `coverage`, and `evaluate` are architectural roadmap commands. They are not implemented in v0.6.
+`validate`, standalone `diff`, `impact`, `dependencies`, `context`, `trace`, `verify`, `coverage`, and `evaluate` remain roadmap commands. `analyze` provides only the bounded experimental SIR report described above.
 
 See [Diagnostics](diagnostics.md) for the current error model.

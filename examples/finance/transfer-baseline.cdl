@@ -1,0 +1,35 @@
+type ACCOUNT
+end
+
+type MONEY
+end
+
+type TRANSFER_REQUEST
+  account: ACCOUNT
+  amount: MONEY where amount >= 1
+end
+
+type INVALID_TRANSFER
+  amount: TRANSFER_AMOUNT
+end
+
+rule CHECK_ACCOUNT depends_on: []
+end
+
+rule CHECK_DAILY_LIMIT depends_on: [CHECK_ACCOUNT]
+end
+
+rule CHECK_TRANSFER_LIMIT depends_on: [CHECK_ACCOUNT]
+end
+
+rule APPROVE_TRANSFER depends_on: [CHECK_TRANSFER_LIMIT]
+end
+
+rule EXECUTE_TRANSFER depends_on: [APPROVE_TRANSFER]
+end
+
+rule RECORD_TRANSFER depends_on: [EXECUTE_TRANSFER]
+end
+
+rule CHECK_EXTERNAL_POLICY depends_on: [MISSING_SANCTIONS_RULE]
+end
