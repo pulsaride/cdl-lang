@@ -3,7 +3,12 @@ package com.cdl;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.io.PrintStream;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Paths;
 import com.cdl.sir.SirEvolution;
+import com.cdl.sir.SirAnalyzer;
+import com.cdl.sir.SirJsonFrontend;
 
 public class CDLCLI {
     private static final String VERSION = "0.7.0";
@@ -82,7 +87,8 @@ public class CDLCLI {
                 case "analyze":
                     if (args.length != 2 && args.length != 4) {
                         System.err.println("Error: analyze requires an input file and optional --against baseline file");
-                        System.err.println("Usage: analyze <input.cdl> [--against <baseline.cdl>]");
+                        System.err.println("Usage: analyze <input.cdl|input.json> "
+                            + "[--against <baseline.cdl|baseline.json>]");
                         System.exit(1);
                     }
                     if (args.length == 4 && !"--against".equals(args[2])) {
@@ -90,14 +96,14 @@ public class CDLCLI {
                         System.exit(1);
                     }
 
-                    Compiler.Result analyzed = Compiler.compile(args[1]);
-                    String report = analyzed.sirAnalysis.toCanonicalJson();
-                    boolean analysisHasErrors = analyzed.sirAnalysis.hasErrors();
+                    SirAnalyzer.Analysis analyzed = analyzeInput(args[1]);
+                    String report = analyzed.toCanonicalJson();
+                    boolean analysisHasErrors = analyzed.hasErrors();
                     if (args.length == 4) {
-                        Compiler.Result baseline = Compiler.compile(args[3]);
-                        report = new SirEvolution().compare(baseline.sirAnalysis, analyzed.sirAnalysis)
+                        SirAnalyzer.Analysis baseline = analyzeInput(args[3]);
+                        report = new SirEvolution().compare(baseline, analyzed)
                             .toCanonicalJson();
-                        analysisHasErrors = analysisHasErrors || baseline.sirAnalysis.hasErrors();
+                        analysisHasErrors = analysisHasErrors || baseline.hasErrors();
                     }
                     System.out.println(report);
                     if (analysisHasErrors) {
@@ -121,10 +127,24 @@ public class CDLCLI {
                     System.exit(1);
             }
         } catch (Exception e) {
-            System.err.println("Error: " + e.getMessage());
-            e.printStackTrace();
+            if (e instanceof SirJsonFrontend.SirJsonException) {
+                SirJsonFrontend.SirJsonException sirError = (SirJsonFrontend.SirJsonException) e;
+                System.err.println("Error: " + sirError.getCode() + " at " + sirError.getPath()
+                    + ": " + sirError.getMessage());
+            } else {
+                System.err.println("Error: " + e.getMessage());
+                e.printStackTrace();
+            }
             System.exit(1);
         }
+    }
+
+    private static SirAnalyzer.Analysis analyzeInput(String fileName) throws Exception {
+        if (fileName.toLowerCase(java.util.Locale.ROOT).endsWith(".json")) {
+            String json = new String(Files.readAllBytes(Paths.get(fileName)), StandardCharsets.UTF_8);
+            return new SirAnalyzer().analyze(new SirJsonFrontend().parse(json, fileName));
+        }
+        return Compiler.compile(fileName).sirAnalysis;
     }
 
     private static void writeToFile(String filename, String content) throws IOException {
@@ -139,7 +159,7 @@ public class CDLCLI {
         System.out.println("  cdl gen openapi <input.cdl> <output.yaml> - Generate OpenAPI");
         System.out.println("  cdl fmt <input.cdl> [output.cdl] - Format CDL code");
         System.out.println("  cdl lint <input.cdl>      - Lint for type errors");
-        System.out.println("  cdl analyze <input.cdl> [--against <baseline.cdl>] - Experimental SIR analysis");
+        System.out.println("  cdl analyze <input.cdl|input.json> [--against <baseline.cdl|baseline.json>] - Experimental SIR analysis");
         System.out.println("");
         System.out.println("CDL supports: string, int, decimal, bool, date, datetime, Email, Money");
         System.out.println("Type definitions: type Name { field: Type where condition }");

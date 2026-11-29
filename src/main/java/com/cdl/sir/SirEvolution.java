@@ -136,10 +136,9 @@ public final class SirEvolution {
                 json.append(",\"severity\":").append(SirModel.quote(diagnostic.getSeverity().name()));
                 json.append(",\"nodeId\":").append(SirModel.quote(diagnostic.getNodeId()));
                 json.append(",\"message\":").append(SirModel.quote(diagnostic.getMessage()));
-                json.append(",\"provenance\":{")
-                    .append("\"source\":").append(SirModel.quote(diagnostic.getProvenance().getSource()))
-                    .append(",\"line\":").append(diagnostic.getProvenance().getLine())
-                    .append(",\"column\":").append(diagnostic.getProvenance().getColumn()).append("}}");
+                json.append(",\"provenance\":");
+                SirModel.appendProvenance(json, diagnostic.getProvenance());
+                json.append('}');
             }
             json.append(']');
             json.append(",\"diff\":{\"added\":");

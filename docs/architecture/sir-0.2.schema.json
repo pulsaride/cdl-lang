@@ -1,0 +1,143 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:cdl:sir:0.2-experimental",
+  "title": "CDL SIR 0.2 Experimental",
+  "description": "Bounded experimental schema for CDL type declarations and rules.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "types", "rules"],
+  "properties": {
+    "schemaVersion": {
+      "const": "0.2-experimental"
+    },
+    "types": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/typeDeclaration" }
+    },
+    "rules": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/ruleDeclaration" }
+    },
+    "unsupported": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/unsupportedConstruct" }
+    }
+  },
+  "$defs": {
+    "typeDeclaration": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "fields"],
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string", "pattern": "^[A-Z_][A-Z0-9_]*$" },
+        "fields": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/fieldDeclaration" }
+        },
+        "provenance": { "$ref": "#/$defs/provenance" }
+      }
+    },
+    "fieldDeclaration": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "type"],
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string", "pattern": "^[a-z_][a-z0-9_]*$" },
+        "type": { "$ref": "#/$defs/typeReference" },
+        "constraint": { "type": ["string", "null"] },
+        "provenance": { "$ref": "#/$defs/provenance" }
+      }
+    },
+    "typeReference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name"],
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string", "pattern": "^[A-Z_][A-Z0-9_]*$|^[a-z_][a-z0-9_]*$|^(Email|Money)$" },
+        "arguments": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "ruleDeclaration": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "dependsOn"],
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string", "pattern": "^[A-Z_][A-Z0-9_]*$" },
+        "dependsOn": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/semanticReference" }
+        },
+        "provenance": { "$ref": "#/$defs/provenance" }
+      }
+    },
+    "semanticReference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["targetId"],
+      "properties": {
+        "targetId": { "type": "string", "pattern": "^rule/[A-Z_][A-Z0-9_]*$" },
+        "provenance": { "$ref": "#/$defs/provenance" }
+      }
+    },
+    "unsupportedConstruct": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["code", "ownerId", "kind", "rawValue", "reason"],
+      "properties": {
+        "code": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "kind": { "type": "string" },
+        "rawValue": { "type": "string" },
+        "reason": { "type": "string" },
+        "provenance": { "$ref": "#/$defs/provenance" }
+      }
+    },
+    "provenance": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/sourceOrigin" },
+      "minItems": 1
+    },
+    "sourceOrigin": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["frontend", "source", "sourceRepresentation", "declarationReference", "range"],
+      "properties": {
+        "frontend": { "type": "string" },
+        "source": { "type": "string" },
+        "sourceRepresentation": { "type": "string" },
+        "declarationReference": { "type": "string" },
+        "range": {
+          "oneOf": [
+            { "$ref": "#/$defs/sourceRange" },
+            { "type": "null" }
+          ]
+        }
+      }
+    },
+    "sourceRange": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["start", "end"],
+      "properties": {
+        "start": { "$ref": "#/$defs/position" },
+        "end": { "$ref": "#/$defs/position" }
+      }
+    },
+    "position": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["line", "column"],
+      "properties": {
+        "line": { "type": "integer", "minimum": 1 },
+        "column": { "type": "integer", "minimum": 0 }
+      }
+    }
+  }
+}

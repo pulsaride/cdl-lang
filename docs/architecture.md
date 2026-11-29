@@ -37,6 +37,6 @@ flowchart LR
     SIR --> G[Artifact generators]
 ```
 
-JSON/YAML adapters and reference evaluation remain planned. An experimental, non-contractual SIR 0.1 prototype now normalizes type declarations and explicit rule dependencies, builds a deterministic graph, reports reference/type/cycle diagnostics, and computes supported semantic diff and impact. It runs beside the legacy IR; it does not define public SIR v1 or interpret constraint expressions.
+YAML/Markdown adapters and reference evaluation remain planned. An experimental, non-contractual SIR 0.2 implementation normalizes the bounded type/rule subset from native CDL and strict structured JSON, preserves provenance, builds a deterministic graph, reports supported reference/type/cycle diagnostics, and computes semantic diff and impact. It runs beside the legacy IR; it does not define public SIR v1 or interpret constraints.
 
 See the repository [architecture proposal](https://github.com/pulsaride/cdl-lang/blob/master/ARCHITECTURE.md) and [strategic delta](https://github.com/pulsaride/cdl-lang/blob/master/governance/STRATEGIC-DELTA.md).

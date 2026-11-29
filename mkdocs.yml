@@ -17,6 +17,8 @@ nav:
   - Architecture:
       - Compiler Architecture: architecture.md
       - Semantic IR: sir.md
+      - SIR Identity: architecture/SIR_IDENTITY.md
+      - SIR Schema: architecture/SIR_SCHEMA.md
       - Supported Capabilities: capabilities.md
   - SDD and AI:
       - SDD Integration: sdd-integration.md

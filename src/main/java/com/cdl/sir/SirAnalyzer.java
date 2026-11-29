@@ -104,8 +104,8 @@ public final class SirAnalyzer {
         findCycles(dependencies, provenanceById, diagnostics);
         diagnostics.sort(Comparator
             .comparing((Diagnostic diagnostic) -> diagnostic.provenance.getSource())
-            .thenComparingInt(diagnostic -> diagnostic.provenance.getLine())
-            .thenComparingInt(diagnostic -> diagnostic.provenance.getColumn())
+            .thenComparingInt(diagnostic -> diagnostic.provenance.getSortLine())
+            .thenComparingInt(diagnostic -> diagnostic.provenance.getSortColumn())
             .thenComparing(Diagnostic::getCode)
             .thenComparing(Diagnostic::getNodeId)
             .thenComparing(Diagnostic::getMessage));
@@ -244,10 +244,9 @@ public final class SirAnalyzer {
                 json.append(",\"severity\":").append(SirModel.quote(diagnostic.severity.name()));
                 json.append(",\"nodeId\":").append(SirModel.quote(diagnostic.nodeId));
                 json.append(",\"message\":").append(SirModel.quote(diagnostic.message));
-                json.append(",\"provenance\":{")
-                    .append("\"source\":").append(SirModel.quote(diagnostic.provenance.getSource()))
-                    .append(",\"line\":").append(diagnostic.provenance.getLine())
-                    .append(",\"column\":").append(diagnostic.provenance.getColumn()).append("}}");
+                json.append(",\"provenance\":");
+                SirModel.appendProvenance(json, diagnostic.provenance);
+                json.append('}');
             }
             return json.append("]}").toString();
         }

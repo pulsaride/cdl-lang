@@ -22,14 +22,17 @@ public final class SirNormalizer {
         List<SirModel.UnsupportedConstruct> unsupported = new ArrayList<>();
 
         for (Statement statement : program.getStatements()) {
-            SirModel.Provenance provenance = provenance(sourceName, statement.getSourceLine(),
-                statement.getSourceColumn());
             if (statement instanceof TypeDefinition) {
                 TypeDefinition definition = (TypeDefinition) statement;
+                SirModel.Provenance provenance = provenance(sourceName, "types/" + definition.getId(),
+                    statement.getSourceLine(), statement.getSourceColumn(),
+                    statement.getSourceEndLine(), statement.getSourceEndColumn());
                 List<SirModel.FieldDeclaration> fields = new ArrayList<>();
                 for (Field field : definition.getFields()) {
-                    SirModel.Provenance fieldProvenance = provenance(sourceName, field.getSourceLine(),
-                        field.getSourceColumn());
+                    SirModel.Provenance fieldProvenance = provenance(sourceName,
+                        "types/" + definition.getId() + "/fields/" + field.getName(),
+                        field.getSourceLine(), field.getSourceColumn(),
+                        field.getSourceEndLine(), field.getSourceEndColumn());
                     SirModel.TypeReference type = normalizeTypeReference(field.getTypeRef());
                     String constraint = field.getConstraint() == null
                         ? null : field.getConstraint().getExpression();
@@ -53,6 +56,9 @@ public final class SirNormalizer {
                 types.add(new SirModel.TypeDeclaration(definition.getId(), fields, provenance));
             } else if (statement instanceof Rule) {
                 Rule rule = (Rule) statement;
+                SirModel.Provenance provenance = provenance(sourceName, "rules/" + rule.getId(),
+                    statement.getSourceLine(), statement.getSourceColumn(),
+                    statement.getSourceEndLine(), statement.getSourceEndColumn());
                 List<SirModel.SemanticReference> references = new ArrayList<>();
                 Map<String, Object> metadata = rule.getMeta();
                 Object rawDependencies = metadata.get("depends_on");
@@ -61,7 +67,10 @@ public final class SirNormalizer {
                     if (parsed.valid) {
                         for (String targetName : parsed.names) {
                             references.add(new SirModel.SemanticReference(
-                                SirModel.ruleId(targetName), provenance));
+                                SirModel.ruleId(targetName), provenance(sourceName,
+                                    "rules/" + rule.getId() + "/dependsOn/" + targetName,
+                                    statement.getSourceLine(), statement.getSourceColumn(),
+                                    statement.getSourceEndLine(), statement.getSourceEndColumn())));
                         }
                     } else {
                         unsupported.add(new SirModel.UnsupportedConstruct("SIR006_INVALID_REFERENCE_LIST",
@@ -85,6 +94,9 @@ public final class SirNormalizer {
                 }
                 rules.add(new SirModel.RuleDeclaration(rule.getId(), references, provenance));
             } else {
+                SirModel.Provenance provenance = provenance(sourceName,
+                    "statements/" + statement.getId(), statement.getSourceLine(), statement.getSourceColumn(),
+                    statement.getSourceEndLine(), statement.getSourceEndColumn());
                 String rawSource = statement.getRawSource() == null ? "" : statement.getRawSource();
                 unsupported.add(new SirModel.UnsupportedConstruct("SIR007_UNSUPPORTED",
                     statement.getClass().getSimpleName().toLowerCase() + "/" + statement.getId(),
@@ -126,8 +138,16 @@ public final class SirNormalizer {
         return rendered.toString();
     }
 
-    private SirModel.Provenance provenance(String sourceName, int line, int column) {
-        return new SirModel.Provenance(sourceName, line, column);
+    private SirModel.Provenance provenance(String sourceName, String declarationReference,
+                                           int line, int column, int endLine, int endColumn) {
+        SirModel.SourceRange range = line > 0 && endLine > 0
+            ? new SirModel.SourceRange(new SirModel.Position(line, column),
+                new SirModel.Position(endLine, endColumn))
+            : null;
+        SirModel.SourceOrigin origin = new SirModel.SourceOrigin("cdl",
+            sourceName == null ? "" : sourceName, "native-cdl",
+            declarationReference, range);
+        return new SirModel.Provenance(Collections.singletonList(origin));
     }
 
     private DependencyParseResult parseDependencies(String rawValue) {

@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "0.2-experimental",
+  "types": [
+    { "name": "ACCOUNT", "fields": [] },
+    { "name": "MONEY", "fields": [] },
+    {
+      "name": "TRANSFER_REQUEST",
+      "fields": [
+        { "name": "account", "type": { "name": "ACCOUNT" } },
+        { "name": "amount", "type": { "name": "MONEY" }, "constraint": "amount >= 1" }
+      ]
+    },
+    {
+      "name": "INVALID_TRANSFER",
+      "fields": [
+        { "name": "amount", "type": { "name": "TRANSFER_AMOUNT" } }
+      ]
+    }
+  ],
+  "rules": [
+    { "name": "CHECK_ACCOUNT", "dependsOn": [] },
+    { "name": "CHECK_DAILY_LIMIT", "dependsOn": [{ "targetId": "rule/CHECK_ACCOUNT" }] },
+    { "name": "CHECK_TRANSFER_LIMIT", "dependsOn": [{ "targetId": "rule/CHECK_ACCOUNT" }] },
+    { "name": "APPROVE_TRANSFER", "dependsOn": [{ "targetId": "rule/CHECK_TRANSFER_LIMIT" }] },
+    { "name": "EXECUTE_TRANSFER", "dependsOn": [{ "targetId": "rule/APPROVE_TRANSFER" }] },
+    { "name": "RECORD_TRANSFER", "dependsOn": [{ "targetId": "rule/EXECUTE_TRANSFER" }] },
+    { "name": "CHECK_EXTERNAL_POLICY", "dependsOn": [{ "targetId": "rule/MISSING_SANCTIONS_RULE" }] }
+  ]
+}

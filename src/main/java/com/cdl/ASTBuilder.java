@@ -97,7 +97,8 @@ public class ASTBuilder extends CDLBaseListener {
             constraint = new Expression(ctx.expression().getText());
         }
         Field field = new Field(name, typeRef, constraint);
-        field.setSourceInfo(ctx.getStart().getLine(), ctx.getStart().getCharPositionInLine());
+        field.setSourceInfo(ctx.getStart().getLine(), ctx.getStart().getCharPositionInLine(),
+            ctx.getStop().getLine(), ctx.getStop().getCharPositionInLine() + ctx.getStop().getText().length());
         currentFields.add(field);
     }
 
@@ -181,7 +182,9 @@ public class ASTBuilder extends CDLBaseListener {
     }
 
     private <T extends Statement> T withSource(T statement, ParserRuleContext ctx) {
-        statement.setSourceInfo(ctx.getStart().getLine(), ctx.getStart().getCharPositionInLine(), rawSource(ctx));
+        statement.setSourceInfo(ctx.getStart().getLine(), ctx.getStart().getCharPositionInLine(),
+            ctx.getStop().getLine(), ctx.getStop().getCharPositionInLine() + ctx.getStop().getText().length(),
+            rawSource(ctx));
         return statement;
     }
 

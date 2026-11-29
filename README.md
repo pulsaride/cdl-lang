@@ -11,7 +11,7 @@ CDL is evolving from its v0.6 compiler baseline into a Semantic Specification Co
 
 v0.7.0 is the strategic foundation release. It preserves the existing ANTLR parser, AST, limited symbol/type checks, internal IR and OpenAPI golden-output behavior while documenting the SIR-first architecture and CDL 2.0 roadmap.
 
-An experimental, non-contractual SIR 0.1 prototype now normalizes declared types and rule dependencies and demonstrates graph-based semantic diff/impact analysis. It does not claim structured expression semantics, reference evaluation or behavioral verification.
+An experimental, non-contractual SIR 0.2 prototype normalizes the supported type/rule subset from CDL and structured JSON. It provides provenance-preserving canonical serialization, a provenance-free semantic projection, dependency analysis and graph-based semantic diff/impact analysis. It does not claim structured expression semantics, reference evaluation or behavioral verification.
 
 ## Verified capabilities
 
@@ -47,7 +47,7 @@ See [repository migration](governance/REPOSITORY-MIGRATION.md).
 - `cdl-lang gen openapi <input.cdl> <output.yaml>`
 - `cdl-lang gen openapi -i <input.cdl> -o <output.yaml>`
 - `cdl-lang lint <input.cdl>`
-- `cdl-lang analyze <input.cdl> [--against <baseline.cdl>]` — experimental SIR JSON report; unsupported constructs remain explicit.
+- `cdl-lang analyze <input.cdl|input.json> [--against <baseline.cdl|baseline.json>]` — experimental SIR JSON report; unsupported constructs remain explicit.
 - `cdl-lang fmt <input.cdl>` — placeholder/no-op
 
 `build` does not write an IR file. `lint` and `fmt` do not support `-i/-o` forms.

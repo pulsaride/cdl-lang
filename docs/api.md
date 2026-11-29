@@ -36,13 +36,13 @@ cdl lint <input.cdl>
 
 ### cdl analyze (experimental)
 
-Emit deterministic JSON for the supported SIR 0.1 prototype. With `--against`, compare the input model to a baseline and include direct and transitive impact.
+Emit deterministic JSON for the supported SIR 0.2 prototype from CDL or structured JSON. With `--against`, compare the input model to a baseline and include direct and transitive impact.
 
 ```bash
-cdl analyze <input.cdl> [--against <baseline.cdl>]
+cdl analyze <input.cdl|input.json> [--against <baseline.cdl|baseline.json>]
 ```
 
-The command exits with status 2 when the supported semantic subset has errors. The model is not a public SIR v1 contract; unsupported constructs are retained and reported rather than interpreted.
+The command exits with status 2 when the supported semantic subset has errors. The model is not a public SIR v1 contract; unsupported constructs are retained and reported rather than interpreted. JSON documents must use schema version `0.2-experimental`; unknown properties and mismatched supplied identities are rejected.
 
 ## Java API
 
@@ -56,6 +56,20 @@ String openapi = result.openapi;
 ```
 
 `Compiler.Result` exposes `program`, `symbolTable`, `typeChecker`, `ir`, `openapi`, `rego` and the experimental `sirAnalysis`. This remains a Java compatibility facade, not a published stable semantic API.
+
+The experimental JSON frontend can be called independently:
+
+```java
+import com.cdl.sir.SirJsonFrontend;
+import com.cdl.sir.SirAnalyzer;
+
+SirJsonFrontend frontend = new SirJsonFrontend();
+SirAnalyzer.Analysis analysis = new SirAnalyzer().analyze(frontend.parse(json, "model.json"));
+String canonicalDocument = analysis.getModel().toCanonicalJson();
+String semanticProjection = analysis.getModel().toSemanticCanonicalJson();
+```
+
+`toCanonicalJson()` retains sorted provenance; `toSemanticCanonicalJson()` excludes provenance and unsupported payloads for supported-subset equivalence. Passing the canonical document back to `SirJsonFrontend.parse` provides deserialization and round-trip behavior.
 
 ### Backends
 

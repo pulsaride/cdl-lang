@@ -1,16 +1,16 @@
 package com.cdl.sir;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.Comparator;
-import java.util.Arrays;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Set;
 
 public final class SirModel {
-    public static final String SCHEMA_VERSION = "0.1-experimental";
+    public static final String SCHEMA_VERSION = "0.2-experimental";
     private static final Set<String> BUILTIN_TYPE_NAMES = Collections.unmodifiableSet(new HashSet<>(Arrays.asList(
         "string", "int", "decimal", "bool", "date", "datetime", "Email", "Money")));
 
@@ -19,12 +19,19 @@ public final class SirModel {
     private final List<UnsupportedConstruct> unsupported;
 
     SirModel(List<TypeDeclaration> types, List<RuleDeclaration> rules, List<UnsupportedConstruct> unsupported) {
-        this.types = sortedCopy(types, Comparator.comparing(TypeDeclaration::getId));
-        this.rules = sortedCopy(rules, Comparator.comparing(RuleDeclaration::getId));
+        this.types = sortedCopy(types, Comparator.comparing(TypeDeclaration::getId)
+            .thenComparing(type -> type.provenance.sortKey())
+            .thenComparing(type -> canonicalKey(SirModel::appendType, type)));
+        this.rules = sortedCopy(rules, Comparator.comparing(RuleDeclaration::getId)
+            .thenComparing(rule -> rule.provenance.sortKey())
+            .thenComparing(rule -> canonicalKey(SirModel::appendRule, rule)));
         this.unsupported = sortedCopy(unsupported, Comparator
             .comparing(UnsupportedConstruct::getOwnerId)
             .thenComparing(UnsupportedConstruct::getKind)
-            .thenComparing(UnsupportedConstruct::getRawValue));
+            .thenComparing(UnsupportedConstruct::getRawValue)
+            .thenComparing(UnsupportedConstruct::getCode)
+            .thenComparing(UnsupportedConstruct::getReason)
+            .thenComparing(item -> item.provenance.sortKey()));
     }
 
     public List<TypeDeclaration> getTypes() {
@@ -49,6 +56,64 @@ public final class SirModel {
         json.append("],\"unsupported\":[");
         appendSeparated(json, unsupported, (out, item) -> appendUnsupported(out, item));
         return json.append("]}").toString();
+    }
+
+    public String toSemanticCanonicalJson() {
+        StringBuilder json = new StringBuilder("{\"schemaVersion\":").append(quote(SCHEMA_VERSION));
+        json.append(",\"types\":[");
+        for (int i = 0; i < types.size(); i++) {
+            if (i > 0) {
+                json.append(',');
+            }
+            TypeDeclaration type = types.get(i);
+            json.append("{\"id\":").append(quote(type.id));
+            json.append(",\"name\":").append(quote(type.name));
+            json.append(",\"fields\":[");
+            for (int j = 0; j < type.fields.size(); j++) {
+                if (j > 0) {
+                    json.append(',');
+                }
+                FieldDeclaration field = type.fields.get(j);
+                json.append("{\"id\":").append(quote(field.id));
+                json.append(",\"name\":").append(quote(field.name));
+                json.append(",\"typeId\":").append(quote(field.type.id)).append('}');
+            }
+            json.append("]}");
+        }
+        json.append("],\"rules\":[");
+        for (int i = 0; i < rules.size(); i++) {
+            if (i > 0) {
+                json.append(',');
+            }
+            RuleDeclaration rule = rules.get(i);
+            json.append("{\"id\":").append(quote(rule.id));
+            json.append(",\"name\":").append(quote(rule.name));
+            json.append(",\"dependsOn\":[");
+            appendSeparated(json, rule.references,
+                (out, reference) -> out.append(quote(reference.targetId)));
+            json.append("]}");
+        }
+        return json.append("]}").toString();
+    }
+
+    public boolean semanticallyEquals(SirModel other) {
+        return other != null && toSemanticCanonicalJson().equals(other.toSemanticCanonicalJson());
+    }
+
+    @Override
+    public boolean equals(Object other) {
+        if (this == other) {
+            return true;
+        }
+        if (!(other instanceof SirModel)) {
+            return false;
+        }
+        return toCanonicalJson().equals(((SirModel) other).toCanonicalJson());
+    }
+
+    @Override
+    public int hashCode() {
+        return toCanonicalJson().hashCode();
     }
 
     static String typeId(String name) {
@@ -149,10 +214,31 @@ public final class SirModel {
         json.append('}');
     }
 
-    private static void appendProvenance(StringBuilder json, Provenance provenance) {
-        json.append("{\"source\":").append(quote(provenance.source));
-        json.append(",\"line\":").append(provenance.line);
-        json.append(",\"column\":").append(provenance.column).append('}');
+    static void appendProvenance(StringBuilder json, Provenance provenance) {
+        json.append('[');
+        appendSeparated(json, provenance.origins, (out, origin) -> {
+            out.append("{\"frontend\":").append(quote(origin.frontend));
+            out.append(",\"source\":").append(quote(origin.source));
+            out.append(",\"sourceRepresentation\":").append(quote(origin.sourceRepresentation));
+            out.append(",\"declarationReference\":").append(quote(origin.declarationReference));
+            out.append(",\"range\":");
+            if (origin.range == null) {
+                out.append("null");
+            } else {
+                out.append("{\"start\":");
+                appendPosition(out, origin.range.start);
+                out.append(",\"end\":");
+                appendPosition(out, origin.range.end);
+                out.append('}');
+            }
+            out.append('}');
+        });
+        json.append(']');
+    }
+
+    static void appendPosition(StringBuilder json, Position position) {
+        json.append("{\"line\":").append(position.line);
+        json.append(",\"column\":").append(position.column).append('}');
     }
 
     private static <T> void appendSeparated(StringBuilder json, List<T> values, JsonAppender<T> appender) {
@@ -170,24 +256,128 @@ public final class SirModel {
         return Collections.unmodifiableList(copy);
     }
 
+    private static <T> String canonicalKey(JsonAppender<T> appender, T value) {
+        StringBuilder json = new StringBuilder();
+        appender.append(json, value);
+        return json.toString();
+    }
+
     interface JsonAppender<T> {
         void append(StringBuilder json, T value);
     }
 
     public static final class Provenance {
+        private final List<SourceOrigin> origins;
+
+        Provenance(List<SourceOrigin> origins) {
+            List<SourceOrigin> sorted = new ArrayList<>(origins);
+            sorted.sort(Comparator.comparing(SourceOrigin::sortKey));
+            List<SourceOrigin> unique = new ArrayList<>();
+            String previous = null;
+            for (SourceOrigin origin : sorted) {
+                String key = origin.sortKey();
+                if (!key.equals(previous)) {
+                    unique.add(origin);
+                    previous = key;
+                }
+            }
+            this.origins = Collections.unmodifiableList(unique);
+        }
+
+        public List<SourceOrigin> getOrigins() { return origins; }
+        public String getSource() { return origins.isEmpty() ? "" : origins.get(0).source; }
+
+        @Deprecated
+        public int getLine() {
+            return origins.isEmpty() || origins.get(0).range == null
+                ? 0 : origins.get(0).range.start.line;
+        }
+
+        @Deprecated
+        public int getColumn() {
+            return origins.isEmpty() || origins.get(0).range == null
+                ? 0 : origins.get(0).range.start.column;
+        }
+
+        String sortKey() {
+            StringBuilder key = new StringBuilder();
+            for (SourceOrigin origin : origins) {
+                key.append(origin.sortKey()).append('\u0001');
+            }
+            return key.toString();
+        }
+
+        int getSortLine() {
+            return origins.isEmpty() || origins.get(0).range == null
+                ? Integer.MAX_VALUE : origins.get(0).range.start.line;
+        }
+
+        int getSortColumn() {
+            return origins.isEmpty() || origins.get(0).range == null
+                ? Integer.MAX_VALUE : origins.get(0).range.start.column;
+        }
+    }
+
+    public static final class SourceOrigin {
+        private final String frontend;
         private final String source;
+        private final String sourceRepresentation;
+        private final String declarationReference;
+        private final SourceRange range;
+
+        SourceOrigin(String frontend, String source, String sourceRepresentation,
+                     String declarationReference, SourceRange range) {
+            this.frontend = frontend;
+            this.source = source;
+            this.sourceRepresentation = sourceRepresentation;
+            this.declarationReference = declarationReference;
+            this.range = range;
+        }
+
+        public String getFrontend() { return frontend; }
+        public String getSource() { return source; }
+        public String getSourceRepresentation() { return sourceRepresentation; }
+        public String getDeclarationReference() { return declarationReference; }
+        public SourceRange getRange() { return range; }
+
+        private String sortKey() {
+            return frontend + "\u0000" + source + "\u0000" + sourceRepresentation + "\u0000"
+                + declarationReference + "\u0000" + (range == null ? "" : range.sortKey());
+        }
+    }
+
+    public static final class SourceRange {
+        private final Position start;
+        private final Position end;
+
+        SourceRange(Position start, Position end) {
+            this.start = start;
+            this.end = end;
+        }
+
+        public Position getStart() { return start; }
+        public Position getEnd() { return end; }
+
+        private String sortKey() {
+            return start.sortKey() + "\u0000" + end.sortKey();
+        }
+    }
+
+    public static final class Position {
         private final int line;
         private final int column;
 
-        Provenance(String source, int line, int column) {
-            this.source = source == null ? "" : source;
+        Position(int line, int column) {
             this.line = line;
             this.column = column;
         }
 
-        public String getSource() { return source; }
         public int getLine() { return line; }
         public int getColumn() { return column; }
+
+        private String sortKey() {
+            return String.format(Locale.ROOT, "%010d:%010d", line, column);
+        }
     }
 
     public static final class TypeDeclaration {
@@ -199,7 +389,9 @@ public final class SirModel {
         TypeDeclaration(String name, List<FieldDeclaration> fields, Provenance provenance) {
             this.id = typeId(name);
             this.name = name;
-            this.fields = sortedCopy(fields, Comparator.comparing(FieldDeclaration::getId));
+            this.fields = sortedCopy(fields, Comparator.comparing(FieldDeclaration::getId)
+                .thenComparing(field -> field.provenance.sortKey())
+                .thenComparing(field -> canonicalKey(SirModel::appendField, field)));
             this.provenance = provenance;
         }
 
@@ -270,7 +462,14 @@ public final class SirModel {
         RuleDeclaration(String name, List<SemanticReference> references, Provenance provenance) {
             this.id = ruleId(name);
             this.name = name;
-            this.references = sortedCopy(references, Comparator.comparing(SemanticReference::getTargetId));
+            this.references = sortedCopy(references, Comparator.comparing(SemanticReference::getTargetId)
+                .thenComparing(reference -> reference.provenance.sortKey())
+                .thenComparing(reference -> canonicalKey((json, item) -> {
+                    json.append("{\"targetId\":").append(quote(item.targetId));
+                    json.append(",\"provenance\":");
+                    appendProvenance(json, item.provenance);
+                    json.append('}');
+                }, reference)));
             this.provenance = provenance;
         }
 

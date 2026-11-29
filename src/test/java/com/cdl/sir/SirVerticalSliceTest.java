@@ -1,7 +1,6 @@
 package com.cdl.sir;
 
 import com.cdl.Compiler;
-import com.cdl.ast.Rule;
 import java.io.File;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
@@ -22,12 +21,15 @@ public class SirVerticalSliceTest {
     public void normalizesStableIdsTypedFieldsAndSourceProvenance() throws Exception {
         SirModel model = compile(CURRENT).sirAnalysis.getModel();
 
-        assertEquals("0.1-experimental", SirModel.SCHEMA_VERSION);
+        assertEquals("0.2-experimental", SirModel.SCHEMA_VERSION);
         assertEquals("type/TRANSFER_REQUEST", findType(model, "TRANSFER_REQUEST").getId());
         SirModel.FieldDeclaration account = findField(model, "TRANSFER_REQUEST", "account");
         assertEquals("type/ACCOUNT", account.getType().getId());
         assertEquals(CURRENT, account.getProvenance().getSource());
-        assertTrue(account.getProvenance().getLine() > 0);
+        SirModel.SourceRange range = account.getProvenance().getOrigins().get(0).getRange();
+        assertNotNull(range);
+        assertTrue(range.getStart().getLine() > 0);
+        assertTrue(range.getEnd().getLine() > 0);
     }
 
     @Test
@@ -128,6 +130,51 @@ public class SirVerticalSliceTest {
         SirModel reordered = compileSource(reorderedSource).getModel();
 
         assertEquals(semanticIds(first), semanticIds(reordered));
+    }
+
+    @Test
+    public void semanticIdentitiesIgnoreFormattingAndSourcePath() throws Exception {
+        SirModel first = compileSource("type ACCOUNT end\n"
+            + "type TRANSFER_REQUEST account: ACCOUNT end\n").getModel();
+        SirModel reformatted = compileSource("\n  type ACCOUNT\nend\n\n"
+            + "type TRANSFER_REQUEST\n account : ACCOUNT\nend\n").getModel();
+
+        assertEquals(semanticIds(first), semanticIds(reformatted));
+    }
+
+    @Test
+    public void renameIsReportedAsRemovalAndAdditionWithoutGuessing() throws Exception {
+        SirAnalyzer.Analysis before = compileSource(
+            "type ACCOUNT end\n"
+                + "type TRANSFER_REQUEST account: ACCOUNT end\n");
+        SirAnalyzer.Analysis renamed = compileSource(
+            "type CUSTOMER_ACCOUNT end\n"
+                + "type TRANSFER_REQUEST account: CUSTOMER_ACCOUNT end\n"
+                + "type LEGACY_ACCOUNT end\n");
+        SirEvolution.Report report = new SirEvolution().compare(before, renamed);
+
+        assertTrue(report.getRemoved().contains("type/ACCOUNT"));
+        assertTrue(report.getAdded().contains("type/CUSTOMER_ACCOUNT"));
+        assertTrue(report.getAdded().contains("type/LEGACY_ACCOUNT"));
+        assertFalse(report.getChanged().contains("type/ACCOUNT"));
+    }
+
+    @Test
+    public void duplicateIdentityIsAnErrorButDifferentKindsDoNotCollide() throws Exception {
+        SirAnalyzer.Analysis duplicate = compileSource(
+            "type ACCOUNT end\n"
+                + "type ACCOUNT end\n");
+        SirAnalyzer.Analysis differentKinds = compileSource(
+            "type SHARED_NAME end\n"
+                + "rule SHARED_NAME depends_on: [] end\n");
+        SirAnalyzer.Analysis duplicateFields = compileSource(
+            "type ACCOUNT id: ACCOUNT id: ACCOUNT end\n");
+
+        assertTrue(diagnosticCodes(duplicate).contains("SIR001_DUPLICATE_ID"));
+        assertFalse(diagnosticCodes(differentKinds).contains("SIR001_DUPLICATE_ID"));
+        assertEquals("type/SHARED_NAME", differentKinds.getModel().getTypes().get(0).getId());
+        assertEquals("rule/SHARED_NAME", differentKinds.getModel().getRules().get(0).getId());
+        assertTrue(diagnosticCodes(duplicateFields).contains("SIR001_DUPLICATE_ID"));
     }
 
     @Test
