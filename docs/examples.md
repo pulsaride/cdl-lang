@@ -1,6 +1,6 @@
-# Examples
+# VSpec Examples
 
-Examples marked **executable v0.6** can be passed directly to the current CLI. Files containing Markdown prose and fenced CDL are documentation examples, not direct compiler inputs.
+Examples marked **executable** can be passed directly to the current CLI. New examples use `.vspec`; existing `.cdl` files remain supported. Files containing Markdown prose and fenced VSpec source are documentation examples, not direct compiler inputs.
 
 ## Minimal payment — executable v0.6
 
@@ -34,7 +34,7 @@ mapping PAYMENT_INTENT -> "api POST /api/payments"
 end
 ```
 
-This corresponds to the structure in [`sample.cdl`](https://github.com/pulsaride/cdl-lang/blob/master/sample.cdl).
+This corresponds to the structure in [`sample.vspec`](https://github.com/pulsaride/cdl-lang/blob/master/sample.vspec). The equivalent legacy [`sample.cdl`](https://github.com/pulsaride/cdl-lang/blob/master/sample.cdl) remains available.
 
 ## Customer validation — executable v0.6
 
@@ -59,10 +59,10 @@ OpenAPI generation requires a mapping and request/response types. The current co
 
 ## Financial dependency and impact demonstrator — experimental SIR
 
-The paired [baseline](https://github.com/pulsaride/cdl-lang/blob/master/examples/finance/transfer-baseline.cdl) and [current model](https://github.com/pulsaride/cdl-lang/blob/master/examples/finance/transfer-current.cdl) fixtures contain a transfer-limit dependency change, an impact chain, an unresolved rule reference and an unknown field type. Constraints are retained as unsupported source semantics.
+The paired [CDL baseline](https://github.com/pulsaride/cdl-lang/blob/master/examples/finance/transfer-baseline.cdl) and [current model](https://github.com/pulsaride/cdl-lang/blob/master/examples/finance/transfer-current.cdl) fixtures contain a transfer-limit dependency change, an impact chain, an unresolved rule reference and an unknown field type. Equivalent structured JSON fixtures are also provided. Constraints are retained as unsupported source semantics.
 
 ```bash
-./gradlew run --args="analyze examples/finance/transfer-current.cdl --against examples/finance/transfer-baseline.cdl"
+./gradlew run --args="analyze examples/finance/transfer-current.json --against examples/finance/transfer-baseline.cdl"
 ```
 
 The report includes the changed rule, its direct approver dependency and transitive execution/recording dependents. The intentionally unresolved reference and unknown type are reported as errors (exit status 2); this fixture demonstrates graph analysis, not universal semantic correctness.
@@ -98,9 +98,9 @@ See [Java Modernization](java-modernization.md), [TM1 Modernization](tm1-moderni
 
 ## Repository examples
 
-- [`example.cdl`](https://github.com/pulsaride/cdl-lang/blob/master/example.cdl) — plain CDL payment example.
-- [`sample.cdl`](https://github.com/pulsaride/cdl-lang/blob/master/sample.cdl) — minimal plain CDL example.
-- [`extraction/sepa/domain.cdl`](https://github.com/pulsaride/cdl-lang/blob/master/extraction/sepa/domain.cdl) — candidate synthetic SEPA extraction requiring human approval.
-- [`examples/banking/sepa-payment.cdl`](https://github.com/pulsaride/cdl-lang/blob/master/examples/banking/sepa-payment.cdl) — Markdown-wrapped example; extract the fenced block before compilation.
+- [`sample.vspec`](https://github.com/pulsaride/cdl-lang/blob/master/sample.vspec) — canonical VSpec extension example.
+- [`example.cdl`](https://github.com/pulsaride/cdl-lang/blob/master/example.cdl) and [`sample.cdl`](https://github.com/pulsaride/cdl-lang/blob/master/sample.cdl) — retained legacy-extension examples.
+- [`extraction/sepa/domain.cdl`](https://github.com/pulsaride/cdl-lang/blob/master/extraction/sepa/domain.cdl) — candidate synthetic extraction requiring human approval.
+- [`examples/banking/sepa-payment.cdl`](https://github.com/pulsaride/cdl-lang/blob/master/examples/banking/sepa-payment.cdl) — legacy-extension, Markdown-wrapped example; extract the fenced block before compilation.
 
 Do not treat synthetic examples or candidate extraction as approved business requirements.

@@ -1,5 +1,7 @@
 # ADR: Value-Gated Semantic Core
 
+> This ADR predates the proposed VSpec identity. Its references to CDL name the same project and do not alter its semantic admission policy.
+
 ## Status
 
 Proposed

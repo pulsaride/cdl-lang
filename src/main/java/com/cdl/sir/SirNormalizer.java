@@ -76,7 +76,7 @@ public final class SirNormalizer {
                         unsupported.add(new SirModel.UnsupportedConstruct("SIR006_INVALID_REFERENCE_LIST",
                             SirModel.ruleId(rule.getId()), "depends_on",
                             String.valueOf(rawDependencies),
-                            "Expected a bracketed list of CDL rule identifiers, for example [RULE_A, RULE_B].",
+                            "Expected a bracketed list of VSpec rule identifiers, for example [RULE_A, RULE_B].",
                             provenance));
                     }
                 }

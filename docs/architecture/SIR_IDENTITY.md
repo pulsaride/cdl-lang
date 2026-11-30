@@ -7,7 +7,7 @@ This policy describes the experimental SIR 0.2 prototype. It is not approval of 
 ## Four distinct concepts
 
 - **Semantic identity** identifies a supported semantic object within a model.
-- **Display name** is the exact declared CDL/JSON name. It is not independently editable in this increment.
+- **Display name** is the exact declared VSpec/JSON name. It is not independently editable in this increment.
 - **Source identity** is the caller-provided source URI or path. It identifies an input document, not a semantic object.
 - **Provenance** records one or more origins, including frontend, source, source range, declaration reference and source representation. Provenance never contributes to semantic identity.
 
@@ -21,7 +21,7 @@ IDs are derived case-sensitively from kind and declared name:
 | Field `account` declared by `TRANSFER_REQUEST` | `type/TRANSFER_REQUEST/field/account` |
 | Rule `CHECK_ACCOUNT` | `rule/CHECK_ACCOUNT` |
 
-This namespace is independent of file paths, line numbers, formatting, declaration order, JSON property order, compiler implementation language and runtime identifiers. Names are restricted to the existing CDL identifier forms (`[A-Z_][A-Z0-9_]*` for type/rule names and `[a-z_][a-z0-9_]*` for field names); the separators therefore cannot collide with a legal name.
+This namespace is independent of file paths, line numbers, formatting, declaration order, JSON property order, compiler implementation language and runtime identifiers. Names are restricted to the identifier forms retained from the existing grammar (`[A-Z_][A-Z0-9_]*` for type/rule names and `[a-z_][a-z0-9_]*` for field names); the separators therefore cannot collide with a legal name.
 
 ## Lifecycle behavior
 

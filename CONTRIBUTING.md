@@ -1,6 +1,6 @@
-# Contributing to CDL
+# Contributing to VSpec
 
-Thank you for your interest in contributing to CDL! This document outlines the process for contributing.
+Thank you for your interest in contributing to VSpec, the proposed successor identity to CDL. Source compatibility and repository identifiers remain unchanged; see the [migration note](docs/CDL-TO-VSPEC-MIGRATION.md).
 
 ## Development Setup
 

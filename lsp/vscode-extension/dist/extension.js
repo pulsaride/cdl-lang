@@ -77,7 +77,7 @@ function activate(context) {
                 'length': 'Get string length\n\n`length(field) > 0`',
                 'contains': 'Check if string contains substring\n\n`contains(email, "@")`',
                 'startsWith': 'Check if string starts with prefix\n\n`startsWith(iban, "FR")`',
-                'endsWith': 'Check if string ends with suffix\n\n`endsWith(filename, ".cdl")`',
+                'endsWith': 'Check if string ends with suffix\n\n`endsWith(filename, ".vspec")`',
                 'today': 'Get current date\n\n`executionDate >= today()`'
             };
             if (builtInTypes[word]) {
@@ -104,10 +104,10 @@ function activate(context) {
         const diags = parseDiagnostics(res.stderr || res.stdout);
         diagnostics.set(document.uri, diags);
         if (diags.length === 0) {
-            vscode.window.setStatusBarMessage('CDL: Lint OK', 2000);
+            vscode.window.setStatusBarMessage('VSpec: Lint OK', 2000);
         }
         else {
-            vscode.window.setStatusBarMessage(`CDL: ${diags.length} issue(s)`, 3000);
+            vscode.window.setStatusBarMessage(`VSpec: ${diags.length} issue(s)`, 3000);
         }
     }
     // Commands
@@ -122,10 +122,10 @@ function activate(context) {
         const cmd = `${cli} build -i "${editor.document.uri.fsPath}" -o "${outUri.fsPath}"`;
         const res = await runCli(cmd, path.dirname(editor.document.uri.fsPath));
         if (res.code === 0) {
-            vscode.window.showInformationMessage(`CDL: IR generated → ${outUri.fsPath}`);
+            vscode.window.showInformationMessage(`VSpec: IR generated → ${outUri.fsPath}`);
         }
         else {
-            vscode.window.showErrorMessage('CDL build failed. See OUTPUT > CDL.');
+            vscode.window.showErrorMessage('VSpec build failed. Check the compiler output.');
         }
     }));
     context.subscriptions.push(vscode.commands.registerCommand('cdl.generateOpenAPI', async () => {
@@ -139,10 +139,10 @@ function activate(context) {
         const cmd = `${cli} gen openapi -i "${editor.document.uri.fsPath}" -o "${outPath}"`;
         const res = await runCli(cmd, path.dirname(editor.document.uri.fsPath));
         if (res.code === 0) {
-            vscode.window.showInformationMessage(`CDL: OpenAPI generated → ${outPath}`);
+            vscode.window.showInformationMessage(`VSpec: OpenAPI generated → ${outPath}`);
         }
         else {
-            vscode.window.showErrorMessage('CDL OpenAPI generation failed. See OUTPUT > CDL.');
+            vscode.window.showErrorMessage('VSpec OpenAPI generation failed. Check the compiler output.');
         }
     }));
     // On-save diagnostics

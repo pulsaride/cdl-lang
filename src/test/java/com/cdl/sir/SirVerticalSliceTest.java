@@ -194,6 +194,21 @@ public class SirVerticalSliceTest {
         }
     }
 
+    @Test
+    public void vspecExtensionUsesTheExistingCompilerAndPreservesLegacyOutput() throws Exception {
+        Path legacySource = Files.createTempFile("vspec-extension-", ".cdl");
+        try {
+            Files.write(legacySource, Files.readAllBytes(Path.of("sample.vspec")));
+            Compiler.Result legacy = Compiler.compile(legacySource.toString());
+            Compiler.Result vspec = Compiler.compile("sample.vspec");
+
+            assertTrue(legacy.sirAnalysis.getModel().semanticallyEquals(vspec.sirAnalysis.getModel()));
+            assertEquals(legacy.openapi, vspec.openapi);
+        } finally {
+            Files.deleteIfExists(legacySource);
+        }
+    }
+
     private Compiler.Result compile(String fileName) throws Exception {
         return Compiler.compile(fileName);
     }

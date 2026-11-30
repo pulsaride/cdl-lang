@@ -1,6 +1,6 @@
-# CDL Language Support (VS Code)
+# VSpec Language Support for VS Code
 
-**CDL (Cognitive Domain Language)** is a declarative DSL for defining business logic, APIs, and data models with type safety.
+**VSpec (formerly CDL / Cognitive Domain Language)** is a declarative language for describing software semantics. The extension keeps its existing `cdl` language ID and configuration keys for compatibility, and recognizes both `.vspec` and `.cdl` files.
 
 ## Features
 
@@ -28,13 +28,13 @@ Hover over keywords and types for documentation:
 - **Error classification**: Type errors as warnings, syntax errors as errors
 
 ### Commands
-- **CDL: Generate OpenAPI** - Generate OpenAPI 3.0 spec from CDL
-- **CDL: Lint** - Run type checker and validation
-- **CDL: Build IR** - Generate intermediate representation
+- **VSpec: Generate OpenAPI** - Generate OpenAPI 3.0 spec
+- **VSpec: Lint** - Run the existing type checker and validation
+- **VSpec: Build IR** - Generate the existing intermediate representation
 
 ## Type System Support
 
-The extension now fully supports CDL's type system introduced in v0.6:
+The extension retains the type system from the existing CDL-era grammar:
 
 ### Type Definitions
 ```cdl
@@ -66,11 +66,11 @@ The extension highlights and validates:
 - Circular type dependencies
 
 ## Requirements
-- **CDL CLI**: Install and ensure `cdl` is on your PATH
+- **Compiler CLI**: Install the existing `cdl` launcher or configure `cdl.cliPath`
 - **VS Code**: ^1.85.0
 
 ## Settings
-- `cdl.cliPath`: Path to `cdl` executable (default: `cdl`)
+- `cdl.cliPath`: Path to the CLI executable (default: legacy name `cdl`)
 - `cdl.openapiOutput`: Output path for generated OpenAPI (default: `out/api.openapi.yaml`)
 - `cdl.enableOnSave`: Run lint on save (default: `true`)
 
@@ -84,5 +84,5 @@ npm run watch
 ## Packaging
 ```bash
 npm run package
-# produces cdl-language-support-0.1.0.vsix
+# Produces the extension package under its existing marketplace identifier.
 ```

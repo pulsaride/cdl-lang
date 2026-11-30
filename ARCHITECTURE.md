@@ -1,8 +1,8 @@
-# CDL Architecture
+# VSpec Compiler Architecture
 
 ## Product
 
-CDL is a **Semantic Specification Compiler** for AI-driven software engineering. Its central product is a deterministic semantic core; the CDL language, Markdown, JSON and YAML are interfaces around that core.
+VSpec (formerly CDL) is a **Semantic Specification Compiler** for AI-driven software engineering. Its central product is a deterministic semantic core; native VSpec source, Markdown, JSON and YAML are interfaces around that core.
 
 > From business intent to verifiable software.
 
@@ -26,14 +26,14 @@ A new semantic capability requires a governance admission record covering:
 
 The A/B/C benchmark is the evidence mechanism for product value. Compilation success or fixture coverage alone does not prove semantic correctness or justify expansion. The resulting ADR is recorded beside the compiler governance, while capability-specific tests and schemas remain in the implementation and SDD increments.
 
-AI systems may discover or interpret candidate knowledge. Humans approve business meaning. CDL formalizes approved semantics and validates deterministic relationships. AI coding agents implement approved contracts, and executable tests independently verify behavior.
+AI systems may discover or interpret candidate knowledge. Humans approve business meaning. VSpec formalizes approved semantics and validates deterministic relationships. AI coding agents implement approved contracts, and executable tests independently verify behavior.
 
 ## Non-goals
 
-CDL does not initially:
+VSpec does not initially:
 
 - Replace Markdown-based Spec-Driven Development.
-- Require adoption of the CDL syntax.
+- Require adoption of the native VSpec syntax.
 - Own intent discovery.
 - Depend on a particular AI model or agent harness.
 - Generate complete applications.
@@ -46,7 +46,7 @@ CDL does not initially:
 
 ```mermaid
 flowchart LR
-    C[CDL source] --> CA[CDL adapter]
+    C[VSpec source] --> CA[Source adapter]
     J[Versioned JSON/YAML] --> SA[Structured-input adapter]
     M[Structured Markdown] --> MA[Markdown extractor]
     X[AI/legacy discovery] -. candidate specs .-> J
@@ -155,14 +155,14 @@ Unsupported expressions remain represented as explicitly unsupported source arti
 
 ## Bounded reference evaluator
 
-The P0 reference evaluator is an optional semantic tool, not a CDL runtime. It should evaluate only SIR expressions and ordered rule decisions that have complete, formally defined semantics.
+The P0 reference evaluator is an optional semantic tool, not a VSpec runtime. It should evaluate only SIR expressions and ordered rule decisions that have complete, formally defined semantics.
 
 The initial value set includes booleans, strings, exact decimal values, dates and explicitly typed missing values. The evaluator returns a structured outcome: `value`, `missing`, `rejected`, or `error`, plus rule ID, branch/reference trace and normalized error code. All arithmetic uses decimal semantics and an explicit precision/rounding policy; host floating-point values are not an implicit default.
 
 A proposed developer command is:
 
 ```text
-cdl evaluate RULE_ID --input values.json
+vspec evaluate RULE_ID --input values.json
 ```
 
 Before committing this command to the v1 contract, a complexity spike must measure:
@@ -177,7 +177,7 @@ The evaluator must not execute flows, call services, mutate state, launch workfl
 
 ## Frontends
 
-### Native CDL
+### Native VSpec source
 
 The ANTLR grammar and parser remain the compatibility frontend. The existing syntax is additive-first: grammar changes require evidence that current metadata and statements cannot represent the needed semantics.
 
@@ -189,13 +189,13 @@ JSON and YAML inputs must use an explicit, versioned schema. They are not interc
 
 Markdown remains human-readable and workflow-neutral. The compiler may consume structured sections whose schema is explicit, but arbitrary prose requires an upstream extraction or interpretation process. Markdown ownership is documented as either human-authored, generated or synchronized; one artifact cannot simultaneously own semantics in conflicting forms.
 
-### Markdown-embedded CDL profile
+### Markdown-embedded VSpec profile
 
-An experimental interoperability profile may allow explicitly labeled fences, for example fenced blocks declared with the CDL language and a semantic profile attribute. The profile must preserve the Markdown document and record document URI, block identity, line/column range and content hash in SIR provenance.
+An experimental interoperability profile may allow explicitly labeled fences, for example fenced blocks declared with the VSpec language and a semantic profile attribute. The profile must preserve the Markdown document and record document URI, block identity, line/column range and content hash in SIR provenance.
 
-The compiler processes only declared CDL blocks. Surrounding prose remains unchanged and is not treated as authoritative semantics. A formal rule is owned by exactly one SIR block; prose may explain or link to it but must not duplicate its normative definition. Diagnostics map back to the original Markdown source location.
+The compiler processes only declared VSpec blocks. Surrounding prose remains unchanged and is not treated as authoritative semantics. A formal rule is owned by exactly one SIR block; prose may explain or link to it but must not duplicate its normative definition. Diagnostics map back to the original Markdown source location.
 
-Cross-document references use explicit stable document or semantic IDs and obey the same resolution and version rules as standalone CDL. A generated Markdown artifact must be marked generated and must not overwrite an owning human-authored block. The profile is adopted only after defining fence attributes, block identity, document discovery, partial-compilation behavior and conflict diagnostics.
+Cross-document references use explicit stable document or semantic IDs and obey the same resolution and version rules as standalone VSpec source. A generated Markdown artifact must be marked generated and must not overwrite an owning human-authored block. The profile is adopted only after defining fence attributes, block identity, document discovery, partial-compilation behavior and conflict diagnostics.
 
 ## Deterministic semantic compiler
 
@@ -217,15 +217,15 @@ The compiler must be useful without LLM calls. Business ambiguity is reported as
 
 Existing CLI names remain compatible. New behavior is added behind explicit commands or flags where changing legacy behavior could break consumers.
 
-- `cdl validate`: deterministic diagnostics for syntax, references, types and semantics.
-- `cdl diff`: semantic changes between two SIR documents.
-- `cdl impact`: direct and transitive dependents of changed nodes.
-- `cdl dependencies`: dependency graph export and prohibited-cycle checks.
-- `cdl context`: bounded semantic context using relationships and approval/evidence filters.
-- `cdl trace`: evidence, specification, implementation and verification links.
-- `cdl verify`: verification status and artifact drift checks; it does not execute arbitrary application code by itself.
-- `cdl coverage`: rule, evidence, scenario and verification obligation coverage.
-- `cdl evaluate RULE_ID --input values.json`: evaluate the bounded reference subset when the V3 feasibility spike is accepted.
+- `vspec validate`: deterministic diagnostics for syntax, references, types and semantics.
+- `vspec diff`: semantic changes between two SIR documents.
+- `vspec impact`: direct and transitive dependents of changed nodes.
+- `vspec dependencies`: dependency graph export and prohibited-cycle checks.
+- `vspec context`: bounded semantic context using relationships and approval/evidence filters.
+- `vspec trace`: evidence, specification, implementation and verification links.
+- `vspec verify`: verification status and artifact drift checks; it does not execute arbitrary application code by itself.
+- `vspec coverage`: rule, evidence, scenario and verification obligation coverage.
+- `vspec evaluate RULE_ID --input values.json`: evaluate the bounded reference subset when the V3 feasibility spike is accepted.
 
 All commands should offer machine-readable output and stable non-zero exit codes.
 
@@ -234,7 +234,7 @@ All commands should offer machine-readable output and stable non-zero exit codes
 Preserve these public surfaces during migration:
 
 - `Compiler.compile(String)` and `Compiler.Result`.
-- Existing CDL grammar and positional CLI commands.
+- Existing source grammar and positional CLI commands.
 - Existing OpenAPI golden outputs.
 - Existing E001-E007 diagnostic identities.
 - CTK fixtures and Docker usage.
@@ -243,15 +243,15 @@ The migration sequence is frontend/AST → SIR → legacy `IR` compatibility pro
 
 ### Experimental SIR increment
 
-The experimental implementation is deliberately non-contractual (`0.2-experimental`) and runs beside the legacy IR. Native CDL and strict structured JSON frontends normalize declared types and rules, typed fields, field-type references and explicit rule dependencies. The SIR model preserves sorted multi-origin provenance and source ranges, supports full canonical serialization/JSON round trips, and exposes a separate provenance-free semantic projection. The analyzer derives a dependency graph, reports unresolved references and prohibited cycles, and compares supported semantic content for direct/transitive impact.
+The experimental implementation is deliberately non-contractual (`0.2-experimental`) and runs beside the legacy IR. Native VSpec source (including legacy `.cdl` inputs) and strict structured JSON frontends normalize declared types and rules, typed fields, field-type references and explicit rule dependencies. The SIR model preserves sorted multi-origin provenance and source ranges, supports full canonical serialization/JSON round trips, and exposes a separate provenance-free semantic projection. The analyzer derives a dependency graph, reports unresolved references and prohibited cycles, and compares supported semantic content for direct/transitive impact.
 
-Constraints, parameterized types, other rule metadata and other statement kinds are preserved as unsupported constructs; they are not interpreted as semantics. This increment does not define the public SIR v1 schema, a general expression model, or a reference evaluator. `cdl analyze` is an experimental inspection command; the legacy compile, lint and generator paths remain authoritative for existing behavior. `Compiler.compile(String)` and existing OpenAPI generation remain unchanged.
+Constraints, parameterized types, other rule metadata and other statement kinds are preserved as unsupported constructs; they are not interpreted as semantics. This increment does not define the public SIR v1 schema, a general expression model, or a reference evaluator. `cdl-lang analyze` is an experimental inspection command; the legacy compile, lint and generator paths remain authoritative for existing behavior. The launcher and Java API names remain compatibility identifiers.
 
 ## Verification model
 
 ```mermaid
 flowchart LR
-    E[Legacy evidence] --> R[Approved CDL/SIR rule]
+    E[Legacy evidence] --> R[Approved VSpec/SIR rule]
     R --> I[Implementation mapping]
     I --> T[Executable test]
     T --> O[Observed result]
@@ -289,16 +289,16 @@ No public work may contain company data, credentials, proprietary models or conf
 
 ## AI interoperability
 
-SIR is the producer/consumer contract for agents. `context` returns bounded, relationship-aware semantic nodes including approved rules, types, dependencies, evidence, technical contracts, scenarios and obligations. Agent Skills and MCP are adapters; CDL must not depend on BitNet Agent Harness, Codex, Claude Code, OpenCode or any other agent system.
+SIR is the producer/consumer contract for agents. `context` returns bounded, relationship-aware semantic nodes including approved rules, types, dependencies, evidence, technical contracts, scenarios and obligations. Agent Skills and MCP are adapters; VSpec must not depend on BitNet Agent Harness, Codex, Claude Code, OpenCode or any other agent system.
 
-## Official CDL authoring skill
+## Official VSpec authoring skill
 
 An experimental, model-independent authoring skill is P1 and lives alongside compiler documentation rather than inside the semantic engine. It teaches agents to:
 
-- Select only constructs supported by the target CDL/SIR version.
+- Select only constructs supported by the target VSpec/SIR version.
 - Preserve source evidence and locations.
 - Label observed, documented and inferred behavior separately.
-- Run `cdl validate` and report machine-readable diagnostics.
+- Run `vspec validate` and report machine-readable diagnostics.
 - Report unsupported expressions and unresolved business questions.
 - Propose bounded verification scenarios without claiming approval or equivalence.
 - Use the reference evaluator only within the declared V3 subset.

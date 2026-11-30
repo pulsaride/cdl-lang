@@ -1,11 +1,11 @@
-# CDL Roadmap
+# VSpec Roadmap
 
 The canonical project roadmap is maintained at [`../ROADMAP.md`](../ROADMAP.md).
 
 It now prioritizes the deterministic semantic core in this order:
 
 1. **P0 — Semantic foundation:** SIR, structured expressions, expression semantics, bounded evaluator feasibility, validation, dependencies, semantic diff, impact analysis, V1-V5 verification and a 30-day executable vertical slice.
-2. **P1 — Interoperability:** Markdown SDD and embedded CDL blocks, JSON/YAML inputs, semantic context, evidence, an experimental CDL authoring skill, bounded TM1 reference extraction and synthetic verification.
+2. **P1 — Interoperability:** Markdown SDD and embedded VSpec blocks, JSON/YAML inputs, semantic context, evidence, an experimental VSpec authoring skill, bounded TM1 reference extraction and synthetic verification.
 3. **P2 — Ecosystem:** MCP, coding-agent and CI/CD integrations.
 4. **P3 — Advanced capabilities:** dedicated discovery, visual modeling, property-based verification, enterprise platforms and specification registries.
 

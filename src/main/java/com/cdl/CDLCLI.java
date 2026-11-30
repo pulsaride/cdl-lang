@@ -15,8 +15,8 @@ public class CDLCLI {
 
     public static void main(String[] args) {
         PrintStream banner = args.length > 0 && "analyze".equals(args[0]) ? System.err : System.out;
-        banner.println("CDL - Cognitive Domain Language Compiler v" + VERSION);
-        banner.println("Type System with 8 built-in types ready!");
+        banner.println("VSpec Compiler v" + VERSION + " (legacy launcher: cdl-lang)");
+        banner.println("Type system with 8 built-in types ready.");
         banner.println("");
 
         if (args.length == 0) {
@@ -35,7 +35,7 @@ public class CDLCLI {
                     }
                     System.out.println("Command executed: build");
                     Compiler.Result result = Compiler.compile(args[1]);
-                    System.out.println("CDL v" + VERSION + " - Type system compilation successful!");
+                    System.out.println("VSpec v" + VERSION + " - Compilation successful!");
                     break;
 
                 case "gen":
@@ -49,24 +49,24 @@ public class CDLCLI {
 
                     // Parse arguments - support both formats: positional and -i/-o flags
                     if (args.length == 4) {
-                        // Positional: gen openapi input.cdl output.yaml
+                        // Positional: gen openapi input.vspec output.yaml
                         inputFile = args[2];
                         outputFile = args[3];
                     } else if (args.length == 6 && args[2].equals("-i") && args[4].equals("-o")) {
-                        // Flag format: gen openapi -i input.cdl -o output.yaml
+                        // Flag format: gen openapi -i input.vspec -o output.yaml
                         inputFile = args[3];
                         outputFile = args[5];
                     } else {
                         System.err.println("Error: gen openapi requires input and output files");
-                        System.err.println("Usage: gen openapi <input.cdl> <output.yaml>");
-                        System.err.println("   or: gen openapi -i <input.cdl> -o <output.yaml>");
+                        System.err.println("Usage: gen openapi <input.vspec|input.cdl> <output.yaml>");
+                        System.err.println("   or: gen openapi -i <input.vspec|input.cdl> -o <output.yaml>");
                         System.exit(1);
                     }
 
                     System.out.println("Command executed: gen");
                     Compiler.Result result2 = Compiler.compile(inputFile);
                     writeToFile(outputFile, result2.openapi);
-                    System.out.println("CDL v" + VERSION + " - OpenAPI generation successful!");
+                    System.out.println("VSpec v" + VERSION + " - OpenAPI generation successful!");
                     break;
 
                 case "lint":
@@ -81,14 +81,14 @@ public class CDLCLI {
                         System.err.println("Type errors found!");
                         System.exit(1);
                     }
-                    System.out.println("CDL v" + VERSION + " - Linting successful!");
+                    System.out.println("VSpec v" + VERSION + " - Linting successful!");
                     break;
 
                 case "analyze":
                     if (args.length != 2 && args.length != 4) {
                         System.err.println("Error: analyze requires an input file and optional --against baseline file");
-                        System.err.println("Usage: analyze <input.cdl|input.json> "
-                            + "[--against <baseline.cdl|baseline.json>]");
+                        System.err.println("Usage: analyze <input.vspec|input.cdl|input.json> "
+                            + "[--against <baseline.vspec|baseline.cdl|baseline.json>]");
                         System.exit(1);
                     }
                     if (args.length == 4 && !"--against".equals(args[2])) {
@@ -118,7 +118,7 @@ public class CDLCLI {
                     }
                     System.out.println("Command executed: fmt");
                     // For now, just copy the file (formatting not implemented yet)
-                    System.out.println("CDL v" + VERSION + " - Formatting successful!");
+                    System.out.println("VSpec v" + VERSION + " - Formatting successful!");
                     break;
 
                 default:
@@ -154,14 +154,15 @@ public class CDLCLI {
     }
 
     private static void printUsage() {
-        System.out.println("Usage:");
-        System.out.println("  cdl build <input.cdl>     - Parse and validate CDL file");
-        System.out.println("  cdl gen openapi <input.cdl> <output.yaml> - Generate OpenAPI");
-        System.out.println("  cdl fmt <input.cdl> [output.cdl] - Format CDL code");
-        System.out.println("  cdl lint <input.cdl>      - Lint for type errors");
-        System.out.println("  cdl analyze <input.cdl|input.json> [--against <baseline.cdl|baseline.json>] - Experimental SIR analysis");
+        System.out.println("VSpec Compiler commands (legacy executable name: cdl-lang):");
+        System.out.println("  cdl-lang build <input.vspec|input.cdl> - Parse and validate a source file");
+        System.out.println("  cdl-lang gen openapi <input.vspec|input.cdl> <output.yaml> - Generate OpenAPI");
+        System.out.println("  cdl-lang fmt <input.vspec|input.cdl> - Format source (not implemented)");
+        System.out.println("  cdl-lang lint <input.vspec|input.cdl> - Run type checks");
+        System.out.println("  cdl-lang analyze <input.vspec|input.cdl|input.json> "
+            + "[--against <baseline.vspec|baseline.cdl|baseline.json>] - Experimental SIR analysis");
         System.out.println("");
-        System.out.println("CDL supports: string, int, decimal, bool, date, datetime, Email, Money");
+        System.out.println("VSpec supports: string, int, decimal, bool, date, datetime, Email, Money");
         System.out.println("Type definitions: type Name { field: Type where condition }");
         System.out.println("Typed intents: inputs: \"[param: Type]\", outputs: \"[result: Type]\"");
     }

@@ -1,4 +1,6 @@
-# Getting Started
+# Getting Started with VSpec
+
+VSpec is the proposed new identity for the language previously called CDL. Existing `.cdl` files remain supported; new examples use `.vspec`. Both extensions use the same grammar and compiler behavior.
 
 ## Prerequisites
 
@@ -15,7 +17,7 @@ cd cdl-lang
 ./gradlew clean build installDist
 ```
 
-The generated CLI is:
+The generated CLI launcher retains its compatibility name:
 
 ```bash
 ./build/install/cdl-lang/bin/cdl-lang
@@ -24,18 +26,18 @@ The generated CLI is:
 ## Validate an existing example
 
 ```bash
-./build/install/cdl-lang/bin/cdl-lang lint sample.cdl
+./build/install/cdl-lang/bin/cdl-lang lint sample.vspec
 ```
 
-The current lint command accepts a positional file argument. A successful banner validates only checks implemented by the v0.6 compiler; it is not proof of complete syntax recovery, semantic validity or business correctness.
+The current lint command accepts a positional file argument. A successful banner validates only implemented checks; it is not proof of complete syntax recovery, semantic validity or business correctness.
 
 ## Generate OpenAPI
 
 ```bash
-./build/install/cdl-lang/bin/cdl-lang gen openapi sample.cdl /tmp/sample.openapi.yaml
+./build/install/cdl-lang/bin/cdl-lang gen openapi sample.vspec /tmp/sample.openapi.yaml
 ```
 
-## Create a minimal supported CDL file
+## Create a minimal supported VSpec file
 
 ```cdl
 type STRING
@@ -65,24 +67,25 @@ mapping CREATE_PAYMENT -> "api POST /api/payments"
 end
 ```
 
-Save it as `my-payment.cdl`, then run:
+Save it as `my-payment.vspec`, then run:
 
 ```bash
-./build/install/cdl-lang/bin/cdl-lang lint my-payment.cdl
-./build/install/cdl-lang/bin/cdl-lang gen openapi my-payment.cdl /tmp/my-payment.openapi.yaml
+./build/install/cdl-lang/bin/cdl-lang lint my-payment.vspec
+./build/install/cdl-lang/bin/cdl-lang gen openapi my-payment.vspec /tmp/my-payment.openapi.yaml
 ```
 
 ## Current CLI surface
 
 | Command | Verified form |
 |---|---|
-| Build/parse facade | `cdl-lang build FILE.cdl` |
-| Generate OpenAPI | `cdl-lang gen openapi INPUT.cdl OUTPUT.yaml` |
-| Lint | `cdl-lang lint FILE.cdl` |
-| Experimental SIR analysis | `cdl-lang analyze FILE.cdl [--against BASELINE.cdl]` |
-| Format | `cdl-lang fmt FILE.cdl` prints a success message; formatting is not implemented |
+| Build/parse facade | `cdl-lang build FILE.vspec` |
+| Generate OpenAPI | `cdl-lang gen openapi INPUT.vspec OUTPUT.yaml` |
+| Lint | `cdl-lang lint FILE.vspec` |
+| Experimental SIR analysis | `cdl-lang analyze FILE.vspec [--against BASELINE.vspec]` |
+| Format | `cdl-lang fmt FILE.vspec` prints a success message; formatting is not implemented |
 
 The README-style `-i/-o` flags are fully supported for `gen openapi`; they are not consistently implemented for `build`, `lint`, or `fmt`.
+The `.cdl` extension remains supported. `cdl-lang` is the legacy distribution/launcher name and is retained for compatibility.
 
 ## Container status
 

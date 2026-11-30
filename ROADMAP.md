@@ -1,10 +1,10 @@
-# CDL Roadmap
+# VSpec Roadmap
 
 ## Direction
 
-CDL is evolving from the current v0.6-era DSL into a **Semantic Specification Compiler** for AI-driven software engineering. The semantic core is the product; the native CDL language, versioned JSON/YAML, Markdown and agent integrations are interfaces around it.
+VSpec (formerly CDL) is evolving from the current v0.6-era DSL into a **Semantic Specification Compiler** for AI-driven software engineering. The semantic core is the product; native VSpec source, versioned JSON/YAML, Markdown and agent integrations are interfaces around it.
 
-This roadmap is a proposed migration, not a claim that CDL 2.0 capabilities already exist.
+This roadmap is a proposed evolution, not a claim that future VSpec capabilities already exist.
 
 ## Verified baseline (2026-11-21)
 
@@ -23,7 +23,7 @@ Implementation work is decomposed into incremental, testable SDD specifications 
 
 ## Priority model
 
-CDL uses a **value-gated semantic core**. A semantic capability is promoted to the core only when a demonstrated use case requires it, the minimum deterministic representation is understood, measured benefit is sufficient, and the compatibility and maintenance cost is acceptable.
+VSpec uses a **value-gated semantic core**. A semantic capability is promoted to the core only when a demonstrated use case requires it, the minimum deterministic representation is understood, measured benefit is sufficient, and the compatibility and maintenance cost is acceptable.
 
 Semantic work is divided into three zones:
 
@@ -54,8 +54,8 @@ P0 scope is bounded by the demonstrated vertical slice. V1-V5 remain the verific
 4. Evidence-oriented discovery contracts and Agent Skills.
 5. Synthetic behavioral verification.
 6. Optional TM1 reference adapter.
-7. Experimental official CDL authoring/extraction skill with Java and synthetic TM1 examples.
-8. Markdown-embedded CDL interoperability profile.
+7. Experimental official VSpec authoring/extraction skill with Java and synthetic TM1 examples.
+8. Markdown-embedded VSpec interoperability profile.
 
 ### P2 — Ecosystem
 
@@ -81,10 +81,10 @@ These P3 capabilities are deferred until measurable need exists. Runtime interpr
 - Publish a verified capability inventory and audit claims in docs.
 - Draft SIR v1: objects, stable IDs, expression nodes, provenance, extensions and canonical serialization.
 - Define expression precedence, missing values, exact numeric precision, rounding, conditional evaluation and explicit error semantics.
-- Complete a bounded evaluator complexity spike before committing `cdl evaluate` to the public v1 contract.
+- Complete a bounded evaluator complexity spike before committing `vspec evaluate` to a public contract.
 - Define V1 structural, V2 semantic, V3 reference-evaluation, V4 implementation-conformance and V5 legacy-parity reporting.
 - Deliver a small executable vertical slice: author, compile, validate, inspect dependencies, evaluate where accepted, and diff a semantic change.
-- Prototype the experimental authoring skill contract and the smallest Markdown-embedded CDL profile.
+- Prototype the experimental authoring skill contract and the smallest Markdown-embedded VSpec profile.
 - Define the versioned JSON/YAML input schema and compatibility policy.
 - Define deterministic diagnostic schema and preserve E001-E007 where possible.
 - Obtain human approval for the public SIR and compatibility contract.
@@ -93,7 +93,7 @@ These P3 capabilities are deferred until measurable need exists. Runtime interpr
 
 ### Days 31-60 — Deterministic semantic core
 
-- Normalize existing CDL AST data into SIR while retaining current facade APIs.
+- Normalize existing parser AST data into SIR while retaining current facade APIs.
 - Implement structured expression typing and scope/reference validation.
 - Derive dependency edges from semantic references in structured expressions.
 - Implement only expression constructs needed by the demonstrated financial scenario; broader operators, built-ins, currency and unit semantics remain gated.
@@ -117,7 +117,7 @@ These P3 capabilities are deferred until measurable need exists. Runtime interpr
 - Expand CTK with negative semantic fixtures and synthetic financial planning scenarios.
 - Add V4 implementation conformance reports and bounded V5 legacy comparison fixtures where independently captured evidence exists.
 - Evaluate Markdown block locations, cross-document references and ownership diagnostics.
-- Publish the experimental CDL authoring skill with Java and synthetic TM1 extraction examples; keep it outside the compiler runtime.
+- Publish the experimental VSpec authoring skill with Java and synthetic TM1 extraction examples; keep it outside the compiler runtime.
 - Complete the A/B/C benchmark definition and independently reviewed comparison; publish no claims or expansion decisions until evidence is reproducible.
 - Apply the semantic admission policy before accepting additional core capabilities or verification breadth.
 
@@ -143,7 +143,7 @@ Experimental semantics remain outside public compatibility commitments. Unsuppor
 4. **Day 4:** Draft SIR v1 domain model, stable identity, provenance and extension rules.
 5. **Day 5:** Define structured typed expression nodes, semantic references, precedence, typed literals, conditionals, precision/error policy, and currency/unit representation.
 6. **Day 6:** Add canonical JSON ordering, schema-version and semantic-hash design tests; estimate bounded evaluator complexity and record a scope recommendation.
-7. **Day 7:** Prototype CDL AST → SIR normalization behind a new API; preserve `Compiler.compile`.
+7. **Day 7:** Prototype source AST → SIR normalization behind a new API; preserve `Compiler.compile`.
 8. **Day 8:** Prototype SIR → legacy IR/OpenAPI projection; add dependency extraction and prove existing CTK output compatibility.
 9. **Day 9:** Create the synthetic financial fixture with expected diagnostics and, if the spike is accepted, one reference-evaluation conformance vector.
 10. **Day 10:** Review SIR and compatibility ADR; stop for human approval before public-contract implementation, grammar changes or dependencies.
@@ -171,7 +171,7 @@ The first implementation should solve only formally supported cases. Unsupported
 
 Within the first 30 days, one executable end-to-end demonstration must show:
 
-1. A supported CDL domain is authored.
+1. A supported VSpec domain is authored.
 2. Canonical SIR is compiled.
 3. V1/V2 diagnostics are emitted separately.
 4. Expression-derived dependencies are exported.
@@ -180,9 +180,9 @@ Within the first 30 days, one executable end-to-end demonstration must show:
 
 This vertical slice takes precedence over completing abstract registries, visualization or broad adapter coverage.
 
-## Markdown-embedded CDL
+## Markdown-embedded VSpec
 
-Evaluate explicitly labeled formal CDL blocks in existing Markdown specifications. The profile must define ownership, block IDs, source ranges, cross-document references, partial compilation and generated-versus-human authority. Natural-language sections are never silently interpreted as formal semantics, and normative rules must not be duplicated across prose and CDL blocks.
+Evaluate explicitly labeled formal VSpec blocks in existing Markdown specifications. The profile must define ownership, block IDs, source ranges, cross-document references, partial compilation and generated-versus-human authority. Natural-language sections are never silently interpreted as formal semantics, and normative rules must not be duplicated across prose and VSpec blocks.
 
 ## AI authoring skill
 
@@ -198,9 +198,9 @@ Compare equivalent work under the same tasks, models, repositories and execution
 
 - **A:** Markdown SDD.
 - **B:** Markdown SDD plus structured YAML/JSON and conventional validation tooling.
-- **C:** Markdown SDD plus the CDL semantic compiler.
+- **C:** Markdown SDD plus the VSpec semantic compiler.
 
-Measure business-rule coverage, functional correctness, independently verified behavioral parity, inconsistencies, context consumption, human interventions, traceability, regression detection, implementation effort and maintenance effort. Publish limitations and negative results; do not assume CDL wins by virtue of being a DSL.
+Measure business-rule coverage, functional correctness, independently verified behavioral parity, inconsistencies, context consumption, human interventions, traceability, regression detection, implementation effort and maintenance effort. Publish limitations and negative results; do not assume VSpec wins by virtue of being a DSL.
 
 ## TM1 sequence
 
@@ -225,7 +225,7 @@ Stop before:
 - Committing a public SIR compatibility policy.
 - External or corporate TM1 access.
 - Implementing a full calculation engine.
-- Promoting `cdl evaluate` beyond the approved bounded subset.
+- Promoting `vspec evaluate` beyond the approved bounded subset.
 - Adopting a property-testing dependency without compatibility and licensing review.
 - Making AI-assisted Markdown interpretation authoritative.
 - Publishing benchmark claims.

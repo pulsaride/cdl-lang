@@ -1,6 +1,6 @@
 # Legacy Modernization
 
-CDL can support modernization by separating candidate business semantics from implementation technology and by preserving evidence. It does not extract or prove an entire legacy application automatically.
+VSpec can support modernization by separating candidate business semantics from implementation technology and by preserving evidence. It does not extract or prove an entire legacy application automatically.
 
 ## Evidence chain
 

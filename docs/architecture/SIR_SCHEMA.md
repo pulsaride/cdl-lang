@@ -39,7 +39,7 @@ The full canonical document contains a sorted provenance-origin array on declara
 
 `toSemanticCanonicalJson()` is a separate projection. It excludes provenance and unsupported payloads, and sorts declarations, fields and references by semantic ID. It is the equality/equivalence form for the supported semantic subset; it does not replace the full provenance-bearing document. Neither form contains timestamps, random IDs or machine/runtime identifiers.
 
-CDL ranges come from parser tokens; JSON frontend ranges for synthesized origins are the actual object spans in the JSON document. Range ends are exclusive. Imported `range: null` values remain unavailable; deprecated Java `getLine()` and `getColumn()` accessors return `0` only as a legacy “no range” sentinel and do not add positions to serialized provenance.
+Native source ranges come from parser tokens; JSON frontend ranges for synthesized origins are the actual object spans in the JSON document. Range ends are exclusive. Imported `range: null` values remain unavailable; deprecated Java `getLine()` and `getColumn()` accessors return `0` only as a legacy “no range” sentinel and do not add positions to serialized provenance.
 
 ## Representative document
 

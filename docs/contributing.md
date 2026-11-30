@@ -2,6 +2,8 @@
 
 ## Development setup
 
+The GitHub repository and working directory retain the `cdl-lang` name for compatibility. Use VSpec as the product name in new user-facing documentation; see the [migration note](CDL-TO-VSPEC-MIGRATION.md).
+
 ```bash
 git clone https://github.com/pulsaride/cdl-lang.git
 cd cdl-lang

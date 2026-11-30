@@ -1,5 +1,5 @@
-site_name: CDL — Compile your business specifications
-site_description: An open-source semantic specification compiler for Spec-Driven Development and AI-assisted software engineering.
+site_name: VSpec — A Language for Software Semantics
+site_description: An open-source language and compiler for explicit software semantics.
 site_author: Pulsaride Team
 site_url: https://pulsaride.github.io/cdl-lang/
 
@@ -9,9 +9,10 @@ repo_url: https://github.com/pulsaride/cdl-lang
 nav:
   - Home: index.md
   - Getting Started: quickstart.md
+  - CDL to VSpec Migration: CDL-TO-VSPEC-MIGRATION.md
   - Concepts: concepts.md
   - Language:
-      - v0.6 Reference: spec.md
+      - VSpec Language Specification: spec.md
       - CLI and Java API: api.md
       - Diagnostics: diagnostics.md
   - Architecture:

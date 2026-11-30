@@ -57,6 +57,7 @@ jar {
 group 'com.cdl'
 version '0.7.0'
 archivesBaseName = 'cdl'
+description = 'VSpec Compiler (formerly CDL)'
 
 repositories {
     mavenCentral()

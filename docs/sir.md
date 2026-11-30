@@ -6,11 +6,11 @@ SIR is the proposed versioned contract for deterministic semantic tooling. SIR `
 
 The current vertical slice supports type declarations, fields with named type references, rule declarations with explicit rule dependencies, source provenance and preservation of unsupported constructs. It resolves type and rule references, derives a deterministic dependency graph, reports supported duplicate/unknown/unresolved/cycle diagnostics, and computes semantic changes with direct and transitive impact.
 
-Both native CDL and strict structured JSON can produce this model. JSON requires `schemaVersion: "0.2-experimental"`; the `analyze` command accepts `.json` files and can compare CDL and JSON documents. JSON unknown properties, duplicate object properties, unsupported schema versions and non-derived supplied IDs are errors.
+Native VSpec source (including legacy `.cdl` files) and strict structured JSON can produce this model. JSON requires `schemaVersion: "0.2-experimental"`; the `analyze` command accepts `.json` files and can compare source and JSON documents. JSON unknown properties, duplicate object properties, unsupported schema versions and non-derived supplied IDs are errors.
 
 The full canonical representation includes source origins and optional ranges. The separate semantic projection omits provenance and unsupported payloads. Its equivalence claim is limited to the supported subset: field constraints, parameterized types and other unsupported constructs are retained/reported but are not evaluated or compared as executable semantics. The current schema and identity policies are documented in [SIR Schema](architecture/SIR_SCHEMA.md) and [SIR Identity](architecture/SIR_IDENTITY.md).
 
-Native CDL ranges are derived from parser tokens. Structured JSON ranges for synthesized provenance refer to the actual JSON object span; imported origins with `range: null` remain without a source position. Provenance is not used as semantic identity.
+Native source ranges are derived from parser tokens. Structured JSON ranges for synthesized provenance refer to the actual JSON object span; imported origins with `range: null` remain without a source position. Provenance is not used as semantic identity.
 
 ## Why SIR is needed
 
@@ -37,7 +37,7 @@ Expression semantics must define precedence, missing values, decimal precision, 
 
 ## Bounded reference evaluation
 
-A future P0 feasibility spike may evaluate a small, pure subset of expressions and ordered decisions. This is not a general runtime, workflow engine, application platform or TM1 calculation engine. A proposed command such as `cdl evaluate RULE_ID --input values.json` is not available in v0.6.
+A future P0 feasibility spike may evaluate a small, pure subset of expressions and ordered decisions. This is not a general runtime, workflow engine, application platform or TM1 calculation engine. A proposed command such as `cdl-lang evaluate RULE_ID --input values.json` is not available.
 
 ## Stable contract requirements
 

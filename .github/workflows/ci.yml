@@ -1,4 +1,4 @@
-name: ci
+name: VSpec CI
 on:
   push:
     branches: [master]

@@ -1,8 +1,8 @@
-# Specification
+# VSpec Language Specification
 
 ## Overview
 
-CDL (Cognitive Domain Language) is a DSL for defining business logic in a declarative, traceable, and executable way. It focuses on intents, rules, policies, flows, and mappings with metadata for evidence and trust. Version 0.6.0 adds a complete type system for type-safe specifications.
+VSpec is the proposed identity of the language previously called CDL (Cognitive Domain Language). This compatibility reference documents the existing CDL-era grammar and behavior; the rename does not change semantics. Version 0.6.0 introduced the current type-system baseline for declarative, traceable specifications.
 
 ## Concepts
 
@@ -85,7 +85,7 @@ SemVer: v0.6.0 (Type System)
 
 # v0.6 Language Reference
 
-This page describes the syntax and current implementation baseline. It is not the proposed CDL 2.0 specification.
+This page describes the syntax and current implementation baseline. It is not a future VSpec semantic-contract specification.
 
 ## Grammar
 
@@ -185,7 +185,7 @@ The current generator emits OpenAPI 3.0-like JSON text for mappings and componen
 
 ## Rego output
 
-`RegoGenerator` emits method/path placeholder allow rules. It does not compile CDL rules or policies into policy semantics and must be treated as experimental.
+`RegoGenerator` emits method/path placeholder allow rules. It does not compile VSpec rules or policies into policy semantics and must be treated as experimental.
 
 ## Diagnostics
 
@@ -194,5 +194,5 @@ See [Diagnostics](diagnostics.md) and [Supported Capabilities](capabilities.md) 
 ## Version boundary
 
 - The stable reference here is the current v0.6-era implementation.
-- CDL 2.0 SIR and structured semantic features remain proposed.
+- Broader VSpec SIR and structured semantic features remain proposed or experimental as listed in the [capability matrix](capabilities.md).
 - Historical specifications under `spec/` preserve earlier claims and must not override this implementation-based reference.

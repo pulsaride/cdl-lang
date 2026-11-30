@@ -1,24 +1,26 @@
-# CDL Vision
+# VSpec Vision
 
 ## The Semantic Specification Compiler
 
-**CDL is an open-source Semantic Specification Compiler for AI-driven software engineering.** It adds deterministic semantic validation, dependency analysis, specification evolution, traceability and behavioral verification to existing development practices.
+**VSpec (formerly CDL) is an open-source Semantic Specification Compiler for AI-driven software engineering.** It adds deterministic semantic validation, dependency analysis, specification evolution, traceability and behavioral verification to existing development practices.
 
 > **From business intent to verifiable software.**
 
-The fundamental product is the semantic core, not the CDL syntax.
+The fundamental product is the semantic core, not the VSpec syntax.
+
+The VSpec name remains proposed under [ADR-001](ADR-001-VSPEC-LANGUAGE-IDENTITY.md) pending naming validation and project-owner approval.
 
 ## The Model
 
 - AI discovers and interprets candidate business knowledge.
-- CDL formalizes and validates approved knowledge.
+- VSpec formalizes and validates approved knowledge.
 - Humans approve business meaning.
 - AI coding agents implement approved specifications.
 - Executable tests independently verify behavior.
 
-CDL must provide meaningful engineering value without calling an LLM.
+VSpec must provide meaningful engineering value without calling an LLM.
 
-## Problems CDL Addresses
+## Problems VSpec Addresses
 
 - Business rules are scattered across Markdown, code, databases and legacy platforms.
 - Natural-language specifications drift from implementation and tests.
@@ -31,7 +33,7 @@ CDL must provide meaningful engineering value without calling an LLM.
 
 ### 1. SIR Is the Central Contract
 
-A versioned Semantic Intermediate Representation (SIR) normalizes native CDL, versioned JSON and versioned YAML. CDL syntax remains a first-class authoring format but is not mandatory when equivalent structured input has the same semantics.
+A versioned Semantic Intermediate Representation (SIR) normalizes native VSpec source, versioned JSON and versioned YAML. VSpec syntax remains a first-class authoring format but is not mandatory when equivalent structured input has the same semantics.
 
 ### 2. Deterministic Before Interpretive
 
@@ -39,7 +41,7 @@ Symbol resolution, type checking, expression validation, reference checks, depen
 
 ### 3. Markdown Is an Interface, Not a Replacement Target
 
-CDL complements existing Markdown-based Spec-Driven Development, plans, tasks, agents and CI/CD. Markdown remains useful for human communication and can be generated or enriched only under explicit artifact ownership rules.
+VSpec complements existing Markdown-based Spec-Driven Development, plans, tasks, agents and CI/CD. Markdown remains useful for human communication and can be generated or enriched only under explicit artifact ownership rules.
 
 ### 4. Humans Retain Semantic Authority
 
@@ -61,7 +63,7 @@ The generic semantic compiler must demonstrate value before extensive TM1 extrac
 
 ## Success Criteria
 
-CDL succeeds when teams can:
+VSpec succeeds when teams can:
 
 - Validate structured business semantics without an AI model.
 - Detect undefined references, invalid expression types, incompatible currencies or units, prohibited cycles and conflicting supported constraints.
@@ -73,8 +75,8 @@ CDL succeeds when teams can:
 
 ## Relationship to Standards and Tools
 
-CDL complements rather than replaces OpenAPI, JSON Schema, Gherkin, OPA/Rego, CUE, TypeSpec and model/formal specification approaches. Competitive validation must test structured YAML/JSON plus conventional tooling against CDL, including cases where simpler formats are sufficient.
+VSpec complements rather than replaces OpenAPI, JSON Schema, Gherkin, OPA/Rego, CUE, TypeSpec and model/formal specification approaches. Competitive validation must test structured YAML/JSON plus conventional tooling against VSpec, including cases where simpler formats are sufficient.
 
 ## Governance
 
-CDL remains open-source under Apache License 2.0. Public evolution follows backward compatibility, explicit migration and human approval gates. Major grammar changes, compiler replacement, public SIR commitments, new runtime dependencies, external TM1 connections, complete calculation engines and benchmark publication require review.
+VSpec remains open-source under Apache License 2.0. Public evolution follows backward compatibility, explicit migration and human approval gates. Major grammar changes, compiler replacement, public SIR commitments, new runtime dependencies, external TM1 connections, complete calculation engines and benchmark publication require review.

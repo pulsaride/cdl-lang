@@ -7,7 +7,7 @@ The documentation site intentionally links to that single source instead of main
 ## Current direction
 
 - **P0:** SIR, structured expressions, deterministic semantic validation, dependencies, semantic diff, impact, verification and a minimal developer vertical slice.
-- **P1:** Markdown SDD and embedded CDL, JSON/YAML inputs, semantic context, authoring skills, synthetic verification and the bounded TM1 reference adapter.
+- **P1:** Markdown SDD and embedded VSpec, JSON/YAML inputs, semantic context, authoring skills, synthetic verification and the bounded TM1 reference adapter.
 - **P2:** MCP, coding-agent and CI/CD integrations.
 - **P3:** optional discovery, visual modeling, enterprise tooling and property-based verification.
 

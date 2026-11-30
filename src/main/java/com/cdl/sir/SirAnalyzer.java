@@ -75,7 +75,7 @@ public final class SirAnalyzer {
                     dependencies.get(field.getId()).add(reference.getId());
                 } else {
                     diagnostics.add(error("SIR003_UNKNOWN_TYPE", field.getId(),
-                        "Type '" + reference.getName() + "' is not declared in the supported CDL type set.",
+                        "Type '" + reference.getName() + "' is not declared in the supported VSpec type set.",
                         field.getProvenance()));
                 }
             }

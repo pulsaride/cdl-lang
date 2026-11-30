@@ -14,7 +14,7 @@ The current compiler defines `CDError` codes, but diagnostics are not consistent
 
 ## Current CLI behavior
 
-`cdl lint FILE` invokes compilation and exits unsuccessfully only for selected `TypeChecker` errors. ANTLR parser diagnostics are printed to the console but do not reliably fail compilation. Therefore a lint banner is not sufficient evidence of structural validity for arbitrary malformed input.
+`cdl-lang lint FILE.vspec` invokes compilation and exits unsuccessfully only for selected `TypeChecker` errors. ANTLR parser diagnostics are printed to the console but do not reliably fail compilation. Therefore a lint banner is not sufficient evidence of structural validity for arbitrary malformed input. The `.cdl` extension remains supported through the same parser.
 
 ## Planned diagnostic contract
 

@@ -1,7 +1,7 @@
 {
   "name": "cdl-vscode",
-  "displayName": "CDL Language Support",
-  "description": "Language support for Cognitive Domain Language (CDL)",
+  "displayName": "VSpec Language Support",
+  "description": "Language support for VSpec, formerly Cognitive Domain Language (CDL)",
   "version": "0.6.0-alpha",
   "publisher": "pulsaride",
   "engines": {
@@ -24,10 +24,14 @@
       {
         "id": "cdl",
         "aliases": [
+          "VSpec",
+          "vspec",
+          "CDL (legacy)",
           "CDL",
           "cdl"
         ],
         "extensions": [
+          ".vspec",
           ".cdl"
         ],
         "configuration": "./language-configuration.json"
@@ -49,63 +53,63 @@
     "commands": [
       {
         "command": "cdl.generateOpenAPI",
-        "title": "CDL: Generate OpenAPI",
-        "category": "CDL"
+        "title": "VSpec: Generate OpenAPI",
+        "category": "VSpec"
       },
       {
         "command": "cdl.lint",
-        "title": "CDL: Lint",
-        "category": "CDL"
+        "title": "VSpec: Lint",
+        "category": "VSpec"
       },
       {
         "command": "cdl.format",
-        "title": "CDL: Format",
-        "category": "CDL"
+        "title": "VSpec: Format",
+        "category": "VSpec"
       },
       {
         "command": "cdl.build",
-        "title": "CDL: Build IR",
-        "category": "CDL"
+        "title": "VSpec: Build IR",
+        "category": "VSpec"
       }
     ],
     "menus": {
       "editor/context": [
         {
-          "when": "resourceExtname == .cdl",
+          "when": "resourceExtname == .cdl || resourceExtname == .vspec",
           "command": "cdl.generateOpenAPI",
           "group": "cdl@1"
         },
         {
-          "when": "resourceExtname == .cdl",
+          "when": "resourceExtname == .cdl || resourceExtname == .vspec",
           "command": "cdl.lint",
           "group": "cdl@2"
         },
         {
-          "when": "resourceExtname == .cdl",
+          "when": "resourceExtname == .cdl || resourceExtname == .vspec",
           "command": "cdl.format",
           "group": "cdl@3"
         },
         {
-          "when": "resourceExtname == .cdl",
+          "when": "resourceExtname == .cdl || resourceExtname == .vspec",
           "command": "cdl.build",
           "group": "cdl@4"
         }
       ],
       "explorer/context": [
         {
-          "when": "resourceExtname == .cdl",
+          "when": "resourceExtname == .cdl || resourceExtname == .vspec",
           "command": "cdl.generateOpenAPI",
           "group": "cdl@1"
         }
       ]
     },
     "configuration": {
-      "title": "CDL",
+      "title": "VSpec",
       "properties": {
         "cdl.cli.path": {
           "type": "string",
           "default": "cdl",
-          "description": "Path to CDL CLI executable"
+          "description": "Path to the compiler CLI executable (legacy default: cdl)"
         },
         "cdl.openapiOutput": {
           "type": "string",

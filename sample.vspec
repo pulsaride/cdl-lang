@@ -1,0 +1,11 @@
+intent SAMPLE_INTENT
+goal: "Sample intent"
+inputs: "[input: string]"
+outputs: "[output: string]"
+evidence: "[test]"
+end
+
+mapping SAMPLE_MAPPING -> "api POST /api/sample"
+request: "SampleRequest"
+response: "SampleResponse"
+end

@@ -314,7 +314,7 @@ public final class SirJsonFrontend {
     private void requireTypeName(String name, String path) {
         if (!SirModel.isBuiltinType(name) && !TYPE_NAME.matcher(name).matches()) {
             throw invalid("SIRJSON007_INVALID_NAME", path,
-                "Expected a CDL type name or supported built-in type.");
+                "Expected a VSpec type name or supported built-in type.");
         }
     }
 

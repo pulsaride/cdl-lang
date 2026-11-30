@@ -1,11 +1,11 @@
-# CDL Examples Repository
+# VSpec Examples
 
-This directory contains practical examples of CDL usage across different domains and use cases.
+This directory contains practical examples using VSpec source. Existing `.cdl` files remain supported during the identity transition.
 
 ## Structure
 
 Each example includes:
-- **`.cdl` file**: CDL specification
+- **`.vspec` or `.cdl` file**: VSpec source (the `.cdl` extension is retained for compatibility)
 - **`README.md`**: Detailed explanation and benefits
 - **Generated artifacts**: OpenAPI specs, test cases, etc.
 
@@ -27,13 +27,13 @@ Each example includes:
 ### 1. Generate OpenAPI
 ```bash
 cd examples/banking
-cdl gen openapi -i sepa-payment.cdl -o sepa-payment-api.yaml
+cdl-lang gen openapi sepa-payment.cdl sepa-payment-api.yaml
 ```
 
 ### 2. Run Tests
 ```bash
-cdl build -i sepa-payment.cdl -o sepa-payment.ir.json
-cdl lint -i sepa-payment.cdl
+cdl-lang build sepa-payment.cdl
+cdl-lang lint sepa-payment.cdl
 ```
 
 ### 3. View Generated API
@@ -47,10 +47,10 @@ The generated OpenAPI specs can be imported into:
 To add a new example:
 
 1. **Create domain directory** if needed
-2. **Write CDL specification** following the patterns
+2. **Write VSpec source** following the patterns
 3. **Add comprehensive README** explaining:
    - Business context
-   - CDL concepts used
+   - VSpec concepts used
    - Generated outputs
    - Benefits achieved
 4. **Test the example** with CTK
@@ -62,7 +62,7 @@ To add a new example:
 - **Educational value**: Demonstrates CDL concepts clearly
 - **Completeness**: Includes intents, rules, policies, mappings
 - **Documentation**: Well-explained benefits and use cases
-- **Testability**: Works with current CDL implementation
+- **Testability**: Works with the current VSpec-compatible compiler
 
 ## Learning Path
 
@@ -78,8 +78,8 @@ Start with simpler examples and progress to complex ones:
 
 - **Issues**: Report problems with examples
 - **Discussions**: Share your own examples
-- **Documentation**: Check [cdl-lang docs](https://pulsaride.github.io/cdl-lang/)
+- **Documentation**: Check the [VSpec documentation](https://pulsaride.github.io/cdl-lang/)
 
 ---
 
-*These examples showcase CDL's versatility across industries and use cases.*
+*These examples showcase VSpec's versatility across industries and use cases.*

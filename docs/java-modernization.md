@@ -11,7 +11,7 @@ Java modernization is an intended extraction use case, not a delivered Java anal
 5. Preserve class, method, branch and line references as evidence.
 6. Compare tests and documentation with implementation behavior.
 7. Record ambiguity, missing policy and unsupported logic.
-8. Generate supported CDL for human review.
+8. Generate supported VSpec source for human review.
 9. Compile the candidate and retain diagnostics.
 10. Propose boundary scenarios before any target implementation is generated.
 

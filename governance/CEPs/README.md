@@ -1,10 +1,10 @@
-# CDL Enhancement Proposals (CEPs)
+# VSpec Enhancement Proposals (CEPs)
 
-This directory contains CDL Enhancement Proposals (CEPs) for evolving the CDL language specification.
+This directory contains VSpec Enhancement Proposals (CEPs) for evolving the VSpec language specification. Historical proposals may use the former name, CDL.
 
 ## What is a CEP?
 
-A CEP is a design document providing information to the CDL community, or describing a new feature for CDL or its processes or environment. The CEP should provide a concise technical specification of the feature and a rationale for the feature.
+A CEP is a design document providing information to the VSpec community, or describing a new feature for VSpec or its processes or environment. The CEP should provide a concise technical specification of the feature and a rationale for the feature.
 
 ## CEP Process
 
@@ -12,8 +12,8 @@ A CEP is a design document providing information to the CDL community, or descri
 2. **Discussion**: Share with the community via GitHub Issues/Discussions
 3. **Review**: Technical review by maintainers
 4. **Approval**: Accepted, Rejected, or Deferred
-5. **Implementation**: Feature implementation in CDL
-6. **Release**: Included in a CDL version
+5. **Implementation**: Feature implementation in VSpec
+6. **Release**: Included in a VSpec version
 
 ## CEP Template
 
@@ -33,7 +33,7 @@ Why this change is needed.
 Detailed technical specification.
 
 ## Backwards Compatibility
-Impact on existing CDL files.
+Impact on existing `.cdl` compatibility files and `.vspec` source files.
 
 ## Implementation
 How this will be implemented.
