@@ -2,7 +2,7 @@
 
 ## Status
 
-VSpec is the proposed public language identity in [ADR-001](../governance/ADR-001-VSPEC-LANGUAGE-IDENTITY.md). The ADR remains **Proposed** pending project-owner approval and trademark, domain, repository, and community validation. This transition changes naming and entry-point presentation only; it does not change grammar or language semantics.
+VSpec is the proposed public language identity in [ADR-001](https://github.com/pulsaride/cdl-lang/blob/master/governance/ADR-001-VSPEC-LANGUAGE-IDENTITY.md). The ADR remains **Proposed** pending project-owner approval and trademark, domain, repository, and community validation. This transition changes naming and entry-point presentation only; it does not change grammar or language semantics.
 
 ## Repository migration inventory
 
